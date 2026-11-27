@@ -1,0 +1,71 @@
+@model ngo_project_for_e_project.Models.Programme
+@{
+    ViewData["Title"] = "Create Programme";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="card border-0 shadow-sm rounded-3 bg-white p-4" style="max-width: 800px; margin: auto;">
+    <h5 class="fw-bold text-dark mb-3"><i class="bi bi-calendar-plus text-primary me-2"></i> Create Welfare Programme</h5>
+    
+    <form asp-action="CreateProgramme" method="post">
+        @Html.AntiForgeryToken()
+
+        <div class="mb-3">
+            <label asp-for="Title" class="form-label small fw-bold">Programme Title <span class="text-danger">*</span></label>
+            <input asp-for="Title" class="form-control" placeholder="e.g. Childhood Literacy & Digital Kit Drive" required />
+            <span asp-validation-for="Title" class="text-danger small"></span>
+        </div>
+
+        <div class="row g-3 mb-3">
+            <div class="col-md-6">
+                <label asp-for="Category" class="form-label small fw-bold">Focus Area / Category</label>
+                <select asp-for="Category" class="form-select">
+                    <option value="Education">Education & Schooling</option>
+                    <option value="Healthcare">Healthcare & Emergency Clinics</option>
+                    <option value="Special Children">Privileged & Special Children</option>
+                    <option value="Welfare">Community Welfare & Relief</option>
+                </select>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Status" class="form-label small fw-bold">Status</label>
+                <select asp-for="Status" class="form-select">
+                    <option value="Upcoming">Upcoming</option>
+                    <option value="Completed">Completed</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="row g-3 mb-3">
+            <div class="col-md-6">
+                <label asp-for="Date" class="form-label small fw-bold">Date & Time <span class="text-danger">*</span></label>
+                <input asp-for="Date" type="datetime-local" class="form-control" required />
+            </div>
+            <div class="col-md-6">
+                <label asp-for="MaxParticipants" class="form-label small fw-bold">Max Volunteers / Participants</label>
+                <input asp-for="MaxParticipants" type="number" class="form-control" value="150" />
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Venue" class="form-label small fw-bold">Venue / Location <span class="text-danger">*</span></label>
+            <input asp-for="Venue" class="form-control" placeholder="e.g. City Community Pavilion, Brooklyn" required />
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="ImageUrl" class="form-label small fw-bold">Cover Photo URL</label>
+            <input asp-for="ImageUrl" class="form-control" placeholder="https://images.unsplash.com/..." />
+        </div>
+
+        <div class="mb-4">
+            <label asp-for="Description" class="form-label small fw-bold">Programme Description <span class="text-danger">*</span></label>
+            <textarea asp-for="Description" class="form-control" rows="4" placeholder="Detail the objectives, beneficiaries, and volunteer requirements..." required></textarea>
+        </div>
+
+        <div class="d-flex justify-content-end gap-2">
+            <a asp-action="Programmes" class="btn btn-outline-secondary px-4">Cancel</a>
+            <button type="submit" class="btn btn-primary-custom px-4">Save Programme</button>
+        </div>
+    </form>
+</div>
+
+

@@ -1,0 +1,80 @@
+@{
+    ViewData["Title"] = "Platform Reports & Audits";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h4 class="fw-bold mb-1 text-dark">Impact Reports & Financial Audits</h4>
+        <p class="text-muted small mb-0">Audited statistics and funding deployment analytics across causes and welfare campaigns.</p>
+    </div>
+    <a asp-action="ExportDonationsCsv" class="btn btn-outline-success btn-sm">
+        <i class="bi bi-file-earmark-spreadsheet me-1"></i> Download Financial Audit Ledger
+    </a>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm rounded-3 p-4 bg-white text-center">
+            <span class="text-muted text-uppercase small fw-bold">Total Donated Capital</span>
+            <h2 class="fw-bold text-success mt-2 mb-0">$@(((decimal)ViewBag.TotalDonations).ToString("N2"))</h2>
+            <small class="text-muted">Across @ViewBag.DonationCount audited transactions</small>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm rounded-3 p-4 bg-white text-center">
+            <span class="text-muted text-uppercase small fw-bold">Grassroots Field Network</span>
+            <h2 class="fw-bold text-primary mt-2 mb-0">@ViewBag.NgosCount NGOs</h2>
+            <small class="text-muted">Operating in over 40 metropolitan regions</small>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm rounded-3 p-4 bg-white text-center">
+            <span class="text-muted text-uppercase small fw-bold">Registered Benefactor Base</span>
+            <h2 class="fw-bold text-info mt-2 mb-0">@ViewBag.MembersCount Members</h2>
+            <small class="text-muted">@ViewBag.ProgrammesCount active welfare programmes</small>
+        </div>
+    </div>
+</div>
+
+<div class="card border-0 shadow-sm rounded-3 bg-white p-4">
+    <h6 class="fw-bold text-dark mb-3"><i class="bi bi-pie-chart-fill text-primary me-2"></i> Causes Capital Utilization Breakdown</h6>
+    <div class="table-responsive">
+        <table class="table table-bordered align-middle">
+            <thead class="table-light small text-uppercase">
+                <tr>
+                    <th>Cause</th>
+                    <th>Raised Funds</th>
+                    <th>Target Goal</th>
+                    <th>Funding Progress</th>
+                    <th>Deployment Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (ViewBag.CausesSummary != null)
+                {
+                    foreach (var c in ViewBag.CausesSummary)
+                    {
+                        decimal pct = c.TargetAmount > 0 ? Math.Min(100, Math.Round((c.RaisedAmount / c.TargetAmount) * 100)) : 0;
+                        <tr>
+                            <td class="fw-bold text-dark">@c.Title</td>
+                            <td class="text-success fw-bold">$@c.RaisedAmount.ToString("N2")</td>
+                            <td class="text-muted">$@c.TargetAmount.ToString("N2")</td>
+                            <td>
+                                <div class="progress" style="height: 8px;">
+                                    <div class="progress-bar bg-success" style="width: @pct%;"></div>
+                                </div>
+                                <small class="text-muted">@pct% funded</small>
+                            </td>
+                            <td>
+                                <span class="badge bg-success-subtle text-success">Verified Deployment</span>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+

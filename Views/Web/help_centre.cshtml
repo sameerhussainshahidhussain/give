@@ -1,0 +1,93 @@
+@model IEnumerable<ngo_project_for_e_project.Models.HelpArticle>
+@{
+    ViewData["Title"] = "Help Centre & FAQs";
+    Layout = "~/Views/Shared/weblayout.cshtml";
+    string? searchTerm = ViewBag.SearchTerm as string;
+}
+
+<header class="page-header text-white" style="background: linear-gradient(135deg, #04261c 0%, #0b5d44 50%, #0f8a5f 100%); padding: 50px 0;">
+    <div class="container text-center">
+        <span class="badge bg-white text-success fw-bold px-3 py-2 rounded-pill mb-3">24/7 SUPPORT & ASSISTANCE</span>
+        <h1 class="display-5 fw-bold mb-2">Help Centre & Knowledgebase</h1>
+        <p class="lead opacity-75 mb-0 mx-auto" style="max-width: 700px;">Find answers to common questions about donation processing, NGO registration, tax receipts, and user account settings.</p>
+    </div>
+</header>
+
+<section class="section-py bg-white py-5">
+    <div class="container">
+                <div class="row justify-content-center mb-5">
+            <div class="col-md-7">
+                <form method="get" asp-action="help_centre" class="input-group shadow-sm">
+                    <input type="text" name="search" class="form-control form-control-lg" placeholder="Search questions or keywords..." value="@searchTerm">
+                    <button class="btn btn-primary-custom px-4 fw-bold" type="submit">
+                        <i class="bi bi-search me-1"></i> Search
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div class="row g-5">
+            <div class="col-lg-7">
+                <span class="section-subtitle text-success fw-bold text-uppercase">KNOWLEDGEBASE</span>
+                <h2 class="section-title fw-bold my-2 mb-4">Frequently Asked Questions</h2>
+
+                <div class="accordion" id="helpAccordion">
+                    @{ int i = 0; }
+                    @foreach (var faq in Model)
+                    {
+                        i++;
+                        string collapseId = "faqCollapse" + i;
+                        <div class="accordion-item mb-3 border rounded-3 overflow-hidden shadow-sm">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button @(i > 1 ? "collapsed" : "") fw-bold text-dark" type="button" data-bs-toggle="collapse" data-bs-target="#@collapseId">
+                                    <span class="badge bg-light text-dark border me-2 small">@faq.Category</span>
+                                    @faq.Question
+                                </button>
+                            </h2>
+                            <div id="@collapseId" class="accordion-collapse collapse @(i == 1 ? "show" : "")" data-bs-parent="#helpAccordion">
+                                <div class="accordion-body text-muted">
+                                    @faq.Answer
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+
+                        <div class="col-lg-5">
+                <div class="card p-4 rounded-4 border shadow-sm bg-light">
+                    <h4 class="fw-bold mb-1 text-dark">Still Have Questions?</h4>
+                    <p class="text-muted small mb-4">Submit your query below. Our dedicated support team responds within 24 hours.</p>
+
+                    <form asp-action="contact" method="post">
+                        @Html.AntiForgeryToken()
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold">Your Name <span class="text-danger">*</span></label>
+                            <input type="text" name="Name" class="form-control" placeholder="Johnathan Smith" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold">Email Address <span class="text-danger">*</span></label>
+                            <input type="email" name="Email" class="form-control" placeholder="john@example.com" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold">Phone Number</label>
+                            <input type="text" name="Phone" class="form-control" placeholder="+1 (800) 123-4567">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold">Subject <span class="text-danger">*</span></label>
+                            <input type="text" name="Subject" class="form-control" placeholder="Inquiry topic" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold">Detailed Message <span class="text-danger">*</span></label>
+                            <textarea name="Message" class="form-control" rows="4" placeholder="Explain your question in detail..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary-custom w-100 py-2 fw-bold shadow-sm">
+                            <i class="bi bi-send-fill me-1"></i> Submit Query Ticket
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+

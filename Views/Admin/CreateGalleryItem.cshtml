@@ -1,0 +1,80 @@
+@model ngo_project_for_e_project.Models.GalleryItem
+@{
+    ViewData["Title"] = "Add Gallery Photo";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="card border-0 shadow-sm rounded-3 bg-white p-4" style="max-width: 700px; margin: auto;">
+    <h5 class="fw-bold text-dark mb-3"><i class="bi bi-cloud-arrow-up text-info me-2"></i> Add Gallery Media</h5>
+    
+    <form asp-action="CreateGalleryItem" method="post" enctype="multipart/form-data">
+        @Html.AntiForgeryToken()
+
+        <div class="mb-3">
+            <label asp-for="Title" class="form-label small fw-bold">Image Title <span class="text-danger">*</span></label>
+            <input asp-for="Title" class="form-control" placeholder="e.g. Literacy Drive in Village School" required />
+            <span asp-validation-for="Title" class="text-danger small"></span>
+        </div>
+
+        <div class="row g-3 mb-3">
+            <div class="col-md-6">
+                <label asp-for="Category" class="form-label small fw-bold">Category</label>
+                <select asp-for="Category" class="form-select">
+                    <option value="Education">Education</option>
+                    <option value="Healthcare">Healthcare</option>
+                    <option value="Food Relief">Food Relief</option>
+                    <option value="Community">Community Welfare</option>
+                    <option value="Welfare">Women & Youth</option>
+                </select>
+            </div>
+            <div class="col-md-6">
+                <label for="imageFileInput" class="form-label small fw-bold">Browse Image from Desktop <span class="text-danger">*</span></label>
+                <input type="file" name="imageFile" id="imageFileInput" class="form-control" accept=".jpg,.jpeg,.png,.gif,.webp,image/*" />
+                <span class="text-muted" style="font-size: 0.75rem;">Supported: JPG, PNG, GIF, WEBP (max 10 MB)</span>
+            </div>
+        </div>
+
+        <div id="imagePreviewContainer" class="mb-3 d-none">
+            <label class="form-label small fw-bold d-block">Selected Image Preview</label>
+            <img id="imagePreview" src="#" alt="Preview" class="rounded-3 border shadow-sm" style="max-height: 200px; max-width: 100%; object-fit: cover;" />
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="ImageUrl" class="form-label small fw-bold">Or Image URL <span class="text-muted fw-normal">(optional if browsing a file)</span></label>
+            <input asp-for="ImageUrl" class="form-control" placeholder="https://images.unsplash.com/..." />
+            <span asp-validation-for="ImageUrl" class="text-danger small"></span>
+        </div>
+
+        <div class="mb-4">
+            <label asp-for="Caption" class="form-label small fw-bold">Photo Caption</label>
+            <textarea asp-for="Caption" class="form-control" rows="3" placeholder="Brief context describing the impact or event..."></textarea>
+        </div>
+
+        <div class="d-flex justify-content-end gap-2">
+            <a asp-action="Gallery" class="btn btn-outline-secondary px-4">Cancel</a>
+            <button type="submit" class="btn btn-primary-custom px-4">Save Photo</button>
+        </div>
+    </form>
+</div>
+
+<script>
+    document.getElementById('imageFileInput')?.addEventListener('change', function (e) {
+        const file = e.target.files && e.target.files[0];
+        const container = document.getElementById('imagePreviewContainer');
+        const preview = document.getElementById('imagePreview');
+
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function (ev) {
+                preview.src = ev.target.result;
+                container.classList.remove('d-none');
+            };
+            reader.readAsDataURL(file);
+        } else {
+            preview.src = '#';
+            container.classList.add('d-none');
+        }
+    });
+</script>
+
+

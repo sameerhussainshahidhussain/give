@@ -1,0 +1,83 @@
+@model IEnumerable<ngo_project_for_e_project.Models.ContactMessage>
+@{
+    ViewData["Title"] = "Contact Messages";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h4 class="fw-bold mb-1 text-dark">Contact Us Inquiries</h4>
+        <p class="text-muted small mb-0">Messages submitted by visitors and corporate donors through the public Contact form.</p>
+    </div>
+</div>
+
+<div class="card border-0 shadow-sm rounded-3 bg-white p-4">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light text-uppercase small">
+                <tr>
+                    <th>Sender</th>
+                    <th>Phone</th>
+                    <th>Subject</th>
+                    <th>Message</th>
+                    <th>Received At</th>
+                    <th>Status</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Any())
+                {
+                    foreach (var m in Model)
+                    {
+                        <tr class="@(!m.IsRead ? "table-light fw-semibold" : "")">
+                            <td>
+                                <div class="text-dark">@m.Name</div>
+                                <small class="text-muted">@m.Email</small>
+                            </td>
+                            <td><small class="text-muted">@(string.IsNullOrEmpty(m.Phone) ? "-" : m.Phone)</small></td>
+                            <td class="text-dark">@m.Subject</td>
+                            <td class="small text-muted" style="max-width: 300px;">@m.Message</td>
+                            <td class="small text-muted">@m.SentAt.ToString("MMM dd, yyyy HH:mm")</td>
+                            <td>
+                                @if (m.IsRead)
+                                {
+                                    <span class="badge bg-secondary-subtle text-secondary">Read</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-warning text-dark">Unread</span>
+                                }
+                            </td>
+                            <td class="text-end">
+                                @if (!m.IsRead)
+                                {
+                                    <form asp-action="MarkMessageRead" asp-route-id="@m.Id" method="post" class="d-inline me-1">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="btn btn-sm btn-outline-success" title="Mark as Read">
+                                            <i class="bi bi-check2"></i>
+                                        </button>
+                                    </form>
+                                }
+                                <form asp-action="DeleteMessage" asp-route-id="@m.Id" method="post" class="d-inline" onsubmit="return confirm('Delete message?');">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="btn btn-sm btn-outline-danger">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="7" class="text-center py-5 text-muted">No contact messages received.</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+

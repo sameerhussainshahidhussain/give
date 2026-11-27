@@ -1,0 +1,335 @@
+
+
+
+@using System.Security.Claims
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@(ViewData["Title"] ?? "Give-AID") - Together We Can Make a Difference | Trusted NGO Platform</title>
+        <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%230f8a5f'><path d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/></svg>">
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+        <link rel="stylesheet" href="~/css/style.css" asp-append-version="true">
+</head>
+<body>
+
+        <div class="top-bar d-none d-lg-block">
+        <div class="container d-flex justify-content-between align-items-center">
+            <div class="d-flex align-items-center gap-4">
+                <span><i class="bi bi-geo-alt-fill text-warning me-1"></i> 124 Humanitarian Blvd, Suite 400, NY</span>
+                <span><i class="bi bi-envelope-fill text-warning me-1"></i> contact@giveaid.org</span>
+                <span><i class="bi bi-telephone-fill text-warning me-1"></i> +1 (800) 448-3243 (Toll Free)</span>
+            </div>
+            <div class="d-flex align-items-center gap-3">
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <a asp-controller="Admin" asp-action="Dashboard" class="badge bg-warning text-dark text-decoration-none px-3 py-1">
+                            <i class="bi bi-shield-lock-fill me-1"></i> Admin Panel
+                        </a>
+                    }
+                    else
+                    {
+                        <a asp-controller="User" asp-action="Dashboard" class="badge bg-success text-white text-decoration-none px-3 py-1">
+                            <i class="bi bi-person-circle me-1"></i> My Account: @User.Identity.Name
+                        </a>
+                    }
+                }
+            </div>
+        </div>
+    </div>
+
+        <nav class="navbar navbar-expand-xl navbar-main sticky-top">
+        <div class="container">
+            <a class="navbar-brand navbar-brand-logo" asp-controller="Web" asp-action="Index">
+                <div class="brand-icon"><i class="bi bi-heart-pulse-fill"></i></div>
+                <div>
+                    <span>Give-AID</span>
+                    <span class="tagline-sub">Together We Can Make a Difference</span>
+                </div>
+            </a>
+
+            <button class="navbar-toggler shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
+                <i class="bi bi-list"></i>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarContent">
+                @{
+                    var curAct = ViewContext.RouteData.Values["action"]?.ToString() ?? "";
+                    var curCtrl = ViewContext.RouteData.Values["controller"]?.ToString() ?? "";
+                    var retUrl = Context.Request.Query["returnUrl"].ToString();
+
+                    var isHomeActive = curAct.Equals("Index", StringComparison.OrdinalIgnoreCase) && curCtrl.Equals("Web", StringComparison.OrdinalIgnoreCase) && string.IsNullOrEmpty(retUrl);
+                    var isDonateActive = curAct.Equals("donate", StringComparison.OrdinalIgnoreCase) || retUrl.Contains("donate", StringComparison.OrdinalIgnoreCase);
+                    var isHelpActive = curAct.Equals("help_centre", StringComparison.OrdinalIgnoreCase) || retUrl.Contains("help_centre", StringComparison.OrdinalIgnoreCase);
+                    var isContactActive = curAct.Equals("contact", StringComparison.OrdinalIgnoreCase) || retUrl.Contains("contact", StringComparison.OrdinalIgnoreCase);
+                    var isPartnersActive = curAct.Equals("partners", StringComparison.OrdinalIgnoreCase);
+                }
+                <ul class="navbar-nav mx-auto mb-0">
+                    <li class="nav-item">
+                        <a class="nav-link @(isHomeActive ? "active text-success fw-bold" : "")" asp-controller="Web" asp-action="Index"><i class="bi bi-house-door me-1"></i> Home</a>
+                    </li>
+
+                                        <li class="nav-item">
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <a class="nav-link @(isDonateActive ? "active text-success fw-bold" : "")" asp-controller="Web" asp-action="donate"><i class="bi bi-heart-fill me-1"></i> Donate</a>
+                        }
+                        else
+                        {
+                            <a class="nav-link @(isDonateActive ? "active text-success fw-bold" : "")" asp-controller="Account" asp-action="Login" asp-route-returnUrl="/Web/donate"><i class="bi bi-heart-fill me-1"></i> Donate</a>
+                        }
+                    </li>
+
+                                        <li class="nav-item">
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <a class="nav-link @(isHelpActive ? "active text-success fw-bold" : "")" asp-controller="Web" asp-action="help_centre"><i class="bi bi-question-circle me-1"></i> Help Centre</a>
+                        }
+                        else
+                        {
+                            <a class="nav-link @(isHelpActive ? "active text-success fw-bold" : "")" asp-controller="Account" asp-action="Login" asp-route-returnUrl="/Web/help_centre"><i class="bi bi-question-circle me-1"></i> Help Centre</a>
+                        }
+                    </li>
+
+                                        <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="bi bi-info-circle me-1"></i> About Us
+                        </a>
+                        <ul class="dropdown-menu shadow">
+                            <li><a class="dropdown-item" asp-controller="Web" asp-action="about_what_we_do"><i class="bi bi-activity text-success me-2"></i> What We Do</a></li>
+                            <li><a class="dropdown-item" asp-controller="Web" asp-action="about_mission"><i class="bi bi-compass text-success me-2"></i> Our Mission & Vision</a></li>
+                            <li><a class="dropdown-item" asp-controller="Web" asp-action="about_team"><i class="bi bi-people-fill text-success me-2"></i> Our Team</a></li>
+                            <li><a class="dropdown-item" asp-controller="Web" asp-action="about_career"><i class="bi bi-briefcase-fill text-success me-2"></i> Career With Us</a></li>
+                            <li><a class="dropdown-item" asp-controller="Web" asp-action="about_achievements"><i class="bi bi-trophy-fill text-success me-2"></i> Our Achievements</a></li>
+                            <li><a class="dropdown-item" asp-controller="Web" asp-action="about_supporters"><i class="bi bi-award-fill text-success me-2"></i> Our Supporters</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" asp-controller="Web" asp-action="about_read"><i class="bi bi-book-half text-success me-2"></i> Read About Us</a></li>
+                        </ul>
+                    </li>
+
+                                        <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="bi bi-grid-fill me-1"></i> Activities
+                        </a>
+                        <ul class="dropdown-menu shadow">
+                            <li><a class="dropdown-item" asp-controller="Web" asp-action="programmes"><i class="bi bi-calendar-check-fill text-success me-2"></i> Our Programmes</a></li>
+                            <li><a class="dropdown-item" asp-controller="Web" asp-action="events"><i class="bi bi-calendar-event text-success me-2"></i> Events</a></li>
+                            <li><a class="dropdown-item" asp-controller="Web" asp-action="ngo_directory"><i class="bi bi-building-fill-check text-success me-2"></i> Associated NGOs</a></li>
+                            <li><a class="dropdown-item" asp-controller="Web" asp-action="gallery"><i class="bi bi-images text-success me-2"></i> Gallery</a></li>
+                        </ul>
+                    </li>
+
+                                        <li class="nav-item">
+                        <a class="nav-link @(isPartnersActive ? "active text-success fw-bold" : "")" asp-controller="Web" asp-action="partners"><i class="bi bi-buildings me-1"></i> Our Partners</a>
+                    </li>
+
+                                        <li class="nav-item">
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <a class="nav-link @(isContactActive ? "active text-success fw-bold" : "")" asp-controller="Web" asp-action="contact"><i class="bi bi-envelope me-1"></i> Contact Us</a>
+                        }
+                        else
+                        {
+                            <a class="nav-link @(isContactActive ? "active text-success fw-bold" : "")" asp-controller="Account" asp-action="Login" asp-route-returnUrl="/Web/contact"><i class="bi bi-envelope me-1"></i> Contact Us</a>
+                        }
+                    </li>
+                </ul>
+
+                                <div class="nav-action-buttons d-flex align-items-center gap-2">
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <div class="dropdown">
+                            <button class="btn btn-outline-custom dropdown-toggle btn-sm" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="bi bi-person-circle me-1"></i> @User.Identity.Name
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end shadow">
+                                @if (User.IsInRole("Admin"))
+                                {
+                                    <li><a class="dropdown-item fw-bold text-warning" asp-controller="Admin" asp-action="Dashboard"><i class="bi bi-shield-lock-fill me-2"></i> Admin Dashboard</a></li>
+                                    <li><a class="dropdown-item" asp-controller="Admin" asp-action="Donations"><i class="bi bi-cash-stack me-2"></i> Manage Donations</a></li>
+                                }
+                                else
+                                {
+                                    <li><a class="dropdown-item fw-bold text-success" asp-controller="User" asp-action="Dashboard"><i class="bi bi-grid-fill me-2"></i> My Dashboard</a></li>
+                                    <li><a class="dropdown-item" asp-controller="User" asp-action="MyDonations"><i class="bi bi-wallet2 me-2"></i> My Donations</a></li>
+                                    <li><a class="dropdown-item" asp-controller="User" asp-action="Profile"><i class="bi bi-person me-2"></i> My Profile</a></li>
+                                }
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item text-danger" asp-controller="Account" asp-action="Logout"><i class="bi bi-box-arrow-right me-2"></i> Logout</a></li>
+                            </ul>
+                        </div>
+                    }
+                    else
+                    {
+                        <a asp-controller="Account" asp-action="Login" class="btn btn-outline-custom btn-sm px-3">
+                            <i class="bi bi-box-arrow-in-right me-1"></i> Login
+                        </a>
+                        <a asp-controller="Account" asp-action="Register" class="btn btn-primary-custom btn-sm px-3">
+                            <i class="bi bi-person-plus-fill me-1"></i> Register
+                        </a>
+                    }
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <a asp-controller="Web" asp-action="donate" class="btn btn-accent-custom btn-sm px-3">
+                            <i class="bi bi-heart-fill me-1"></i> Donate Now
+                        </a>
+                    }
+                    else
+                    {
+                        <a asp-controller="Account" asp-action="Login" asp-route-returnUrl="/Web/donate" class="btn btn-accent-custom btn-sm px-3">
+                            <i class="bi bi-heart-fill me-1"></i> Donate Now
+                        </a>
+                    }
+                </div>
+            </div>
+        </div>
+    </nav>
+
+        @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="container mt-3">
+            <div class="alert alert-success alert-dismissible fade show shadow-sm" role="alert">
+                <i class="bi bi-check-circle-fill me-2"></i> @TempData["SuccessMessage"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        </div>
+    }
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="container mt-3">
+            <div class="alert alert-danger alert-dismissible fade show shadow-sm" role="alert">
+                <i class="bi bi-exclamation-triangle-fill me-2"></i> @TempData["ErrorMessage"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        </div>
+    }
+
+        <main role="main">
+        @RenderBody()
+    </main>
+
+        <footer class="footer-main">
+        <div class="container">
+            <div class="row g-5">
+                                <div class="col-lg-4 col-md-6">
+                    <a class="navbar-brand-logo mb-3 text-white" asp-controller="Web" asp-action="Index">
+                        <div class="brand-icon"><i class="bi bi-heart-pulse-fill"></i></div>
+                        <div class="text-white">
+                            <span>Give-AID</span>
+                            <span class="tagline-sub text-white-50">Together We Can Make a Difference</span>
+                        </div>
+                    </a>
+                    <p class="text-secondary small mt-3">
+                        Give-AID is a certified transparent non-profit platform uniting compassionate donors, grassroots NGOs, and corporate partners to eradicate poverty, support child education, and protect human dignity worldwide.
+                    </p>
+                    <div class="mt-4">
+                        <a href="javascript:void(0)" title="Facebook" aria-label="Facebook" class="footer-social-btn"><i class="bi bi-facebook"></i></a>
+                        <a href="javascript:void(0)" title="Twitter" aria-label="Twitter" class="footer-social-btn"><i class="bi bi-twitter-x"></i></a>
+                        <a href="javascript:void(0)" title="LinkedIn" aria-label="LinkedIn" class="footer-social-btn"><i class="bi bi-linkedin"></i></a>
+                        <a href="javascript:void(0)" title="Instagram" aria-label="Instagram" class="footer-social-btn"><i class="bi bi-instagram"></i></a>
+                        <a href="javascript:void(0)" title="YouTube" aria-label="YouTube" class="footer-social-btn"><i class="bi bi-youtube"></i></a>
+                    </div>
+                </div>
+
+                                <div class="col-lg-2 col-md-6">
+                    <h5 class="footer-heading">Quick Links</h5>
+                    <ul class="footer-links">
+                        <li><a asp-controller="Web" asp-action="Index"><i class="bi bi-chevron-right"></i> Home</a></li>
+                        <li><a asp-controller="Web" asp-action="donate"><i class="bi bi-chevron-right"></i> Donate Now</a></li>
+                        <li><a asp-controller="Web" asp-action="programmes"><i class="bi bi-chevron-right"></i> Programmes</a></li>
+                        <li><a asp-controller="Web" asp-action="events"><i class="bi bi-chevron-right"></i> Upcoming Events</a></li>
+                        <li><a asp-controller="Web" asp-action="ngo_directory"><i class="bi bi-chevron-right"></i> NGO Directory</a></li>
+                        <li><a asp-controller="Web" asp-action="partners"><i class="bi bi-chevron-right"></i> Our Partners</a></li>
+                        <li><a asp-controller="Web" asp-action="gallery"><i class="bi bi-chevron-right"></i> Photo Gallery</a></li>
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <li><a asp-controller="Web" asp-action="help_centre"><i class="bi bi-chevron-right"></i> Help Centre</a></li>
+                        }
+                        else
+                        {
+                            <li><a asp-controller="Account" asp-action="Login" asp-route-returnUrl="/Web/help_centre"><i class="bi bi-chevron-right"></i> Help Centre</a></li>
+                        }
+                    </ul>
+                </div>
+
+                                <div class="col-lg-2 col-md-6">
+                    <h5 class="footer-heading">About Us</h5>
+                    <ul class="footer-links">
+                        <li><a asp-controller="Web" asp-action="about_what_we_do"><i class="bi bi-chevron-right"></i> What We Do</a></li>
+                        <li><a asp-controller="Web" asp-action="about_mission"><i class="bi bi-chevron-right"></i> Our Mission</a></li>
+                        <li><a asp-controller="Web" asp-action="about_team"><i class="bi bi-chevron-right"></i> Our Team</a></li>
+                        <li><a asp-controller="Web" asp-action="about_career"><i class="bi bi-chevron-right"></i> Career With Us</a></li>
+                        <li><a asp-controller="Web" asp-action="about_achievements"><i class="bi bi-chevron-right"></i> Achievements</a></li>
+                        <li><a asp-controller="Web" asp-action="about_supporters"><i class="bi bi-chevron-right"></i> Supporters</a></li>
+                        <li><a asp-controller="Web" asp-action="about_read"><i class="bi bi-chevron-right"></i> Read About Us</a></li>
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <li><a asp-controller="Web" asp-action="contact"><i class="bi bi-chevron-right"></i> Contact Us</a></li>
+                        }
+                        else
+                        {
+                            <li><a asp-controller="Account" asp-action="Login" asp-route-returnUrl="/Web/contact"><i class="bi bi-chevron-right"></i> Contact Us</a></li>
+                        }
+                    </ul>
+                </div>
+
+                                <div class="col-lg-4 col-md-6">
+                    <h5 class="footer-heading">Headquarters & Helplines</h5>
+                    <ul class="list-unstyled text-secondary small">
+                        <li class="mb-2"><i class="bi bi-geo-alt-fill text-warning me-2"></i> 124 Humanitarian Blvd, Suite 400, New York, NY 10016</li>
+                        <li class="mb-2"><i class="bi bi-telephone-fill text-warning me-2"></i> +1 (800) 448-3243 / +1 (212) 555-0199</li>
+                        <li class="mb-2"><i class="bi bi-envelope-fill text-warning me-2"></i> donor-care@giveaid.org</li>
+                        <li class="mb-3"><i class="bi bi-clock-fill text-warning me-2"></i> Mon - Fri: 8:00 AM - 7:00 PM EST</li>
+                    </ul>
+                    <div class="mt-3">
+                        <a asp-controller="Web" asp-action="donate" class="btn btn-accent-custom w-100 py-2 fw-bold">
+                            <i class="bi bi-heart-fill me-1"></i> Donate to Make a Difference
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom d-flex flex-wrap justify-content-between align-items-center">
+                <div>
+                    &copy; 2026 Give-AID Foundation Inc. All Rights Reserved. Reg. Charity #84920-GA.
+                </div>
+                <div class="d-flex gap-3 mt-2 mt-md-0">
+                    <a asp-controller="Web" asp-action="help_centre" class="text-secondary small">Privacy Policy</a>
+                    <span class="text-secondary small">•</span>
+                    <a asp-controller="Web" asp-action="help_centre" class="text-secondary small">Terms of Service</a>
+                    <span class="text-secondary small">•</span>
+                    <a asp-controller="Web" asp-action="about_achievements" class="text-secondary small">Annual Audit Report</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+        <div id="toastContainer" class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 9999;"></div>
+
+        <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/main.js" asp-append-version="true"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            setTimeout(function () {
+                var alerts = document.querySelectorAll('.alert');
+                alerts.forEach(function (el) {
+                    el.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+                    el.style.opacity = '0';
+                    el.style.transform = 'translateY(-8px)';
+                    setTimeout(function () {
+                        if (el.parentNode) el.parentNode.removeChild(el);
+                    }, 400);
+                });
+            }, 1500);
+        });
+    </script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
+

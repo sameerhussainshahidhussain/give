@@ -1,0 +1,62 @@
+@model ngo_project_for_e_project.Models.AboutPage
+@{
+    ViewData["Title"] = Model?.Title ?? "What We Do";
+    Layout = "~/Views/Shared/weblayout.cshtml";
+}
+
+<header class="page-header text-white" style="background: linear-gradient(135deg, #04261c 0%, #0b5d44 50%, #0f8a5f 100%); padding: 50px 0;">
+    <div class="container text-center">
+        <span class="badge bg-white text-success fw-bold px-3 py-2 rounded-pill mb-3">CORE OPERATIONAL PILLARS</span>
+        <h1 class="display-5 fw-bold mb-2">@(Model?.Title ?? "What We Do")</h1>
+        <p class="lead opacity-75 mb-0 mx-auto" style="max-width: 700px;">@(Model?.Subtitle ?? "We architect holistic community interventions that replace cyclic despair with self-reliance, dignity, and lifelong opportunity.")</p>
+    </div>
+</header>
+
+<section class="section-py bg-white py-5">
+    <div class="container">
+        <div class="row align-items-center g-5 mb-5">
+            <div class="col-lg-6">
+                <span class="section-subtitle text-success fw-bold text-uppercase">OUR HOLISTIC PHILOSOPHY</span>
+                <h2 class="section-title fw-bold my-3">Catalyzing Sustainable Transformation from the Ground Up</h2>
+                <div class="content-body text-muted lead fs-6">
+                    @if (Model != null && !string.IsNullOrEmpty(Model.Content))
+                    {
+                        @Html.Raw(Model.Content)
+                    }
+                    else
+                    {
+                        <p>At Give-AID, we do not believe in superficial, temporary fixes. True societal elevation occurs when grassroots NGOs receive the financial muscle, capacity training, and operational governance needed to solve root causes.</p>
+                    }
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <img src="https://images.unsplash.com/photo-1542810634-71277d95dcbb?q=80&w=800&auto=format&fit=crop" class="img-fluid rounded-4 shadow" alt="Volunteers distributing supplies">
+            </div>
+        </div>
+
+                <div class="row g-4 pt-4">
+            <div class="col-md-4">
+                <div class="card p-4 border-0 shadow-sm rounded-4 h-100">
+                    <div class="mb-3 text-success fs-2"><i class="bi bi-backpack4"></i></div>
+                    <h5 class="fw-bold text-dark">1. Primary & STEM Education</h5>
+                    <p class="text-muted small">We build classrooms, supply uniforms, train rural educators, and fund digital laboratories ensuring no child drops out due to poverty.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card p-4 border-0 shadow-sm rounded-4 h-100">
+                    <div class="mb-3 text-danger fs-2"><i class="bi bi-heart-pulse"></i></div>
+                    <h5 class="fw-bold text-dark">2. Frontline Healthcare & Surgeries</h5>
+                    <p class="text-muted small">Deploying mobile medical vans, conducting free restorative cataract operations, and funding lifesaving pediatric malnutrition centers.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card p-4 border-0 shadow-sm rounded-4 h-100">
+                    <div class="mb-3 text-primary fs-2"><i class="bi bi-droplet-half"></i></div>
+                    <h5 class="fw-bold text-dark">3. Solar Wells & Clean Water</h5>
+                    <p class="text-muted small">Constructing deep boreholes and solar purification towers that free women and children from trekking miles for contaminated river water.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+

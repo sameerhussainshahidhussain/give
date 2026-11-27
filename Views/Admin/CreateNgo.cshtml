@@ -1,0 +1,68 @@
+@model ngo_project_for_e_project.Models.Ngo
+@{
+    ViewData["Title"] = "Onboard NGO";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="card border-0 shadow-sm rounded-3 bg-white p-4" style="max-width: 800px; margin: auto;">
+    <h5 class="fw-bold text-dark mb-3"><i class="bi bi-building-add text-success me-2"></i> Onboard Associated NGO</h5>
+    
+    <form asp-action="CreateNgo" method="post">
+        @Html.AntiForgeryToken()
+
+        <div class="mb-3">
+            <label asp-for="Name" class="form-label small fw-bold">NGO Name <span class="text-danger">*</span></label>
+            <input asp-for="Name" class="form-control" placeholder="e.g. Hope Child Relief Alliance" required />
+            <span asp-validation-for="Name" class="text-danger small"></span>
+        </div>
+
+        <div class="row g-3 mb-3">
+            <div class="col-md-6">
+                <label asp-for="ContactPerson" class="form-label small fw-bold">Contact Person / Director</label>
+                <input asp-for="ContactPerson" class="form-control" placeholder="e.g. Marcus Vance" />
+            </div>
+            <div class="col-md-6">
+                <label asp-for="City" class="form-label small fw-bold">Operating City <span class="text-danger">*</span></label>
+                <input asp-for="City" class="form-control" placeholder="e.g. Chicago" required />
+            </div>
+        </div>
+
+        <div class="row g-3 mb-3">
+            <div class="col-md-4">
+                <label asp-for="Email" class="form-label small fw-bold">Official Email</label>
+                <input asp-for="Email" type="email" class="form-control" placeholder="info@organization.org" />
+            </div>
+            <div class="col-md-4">
+                <label asp-for="Phone" class="form-label small fw-bold">Phone Number</label>
+                <input asp-for="Phone" class="form-control" placeholder="+1 (800) 123-4567" />
+            </div>
+            <div class="col-md-4">
+                <label asp-for="EstablishedYear" class="form-label small fw-bold">Established Year</label>
+                <input asp-for="EstablishedYear" type="number" class="form-control" value="2016" />
+            </div>
+        </div>
+
+        <div class="row g-3 mb-3">
+            <div class="col-md-6">
+                <label asp-for="Website" class="form-label small fw-bold">Official Website</label>
+                <input asp-for="Website" class="form-control" placeholder="https://..." />
+            </div>
+            <div class="col-md-6">
+                <label asp-for="LogoUrl" class="form-label small fw-bold">Logo Image URL</label>
+                <input asp-for="LogoUrl" class="form-control" placeholder="https://images.unsplash.com/..." />
+            </div>
+        </div>
+
+        <div class="mb-4">
+            <label asp-for="Description" class="form-label small fw-bold">Organization Mission & Activities <span class="text-danger">*</span></label>
+            <textarea asp-for="Description" class="form-control" rows="4" placeholder="Detail the activities, communities served, and welfare focus..." required></textarea>
+        </div>
+
+        <div class="d-flex justify-content-end gap-2">
+            <a asp-action="Ngos" class="btn btn-outline-secondary px-4">Cancel</a>
+            <button type="submit" class="btn btn-primary-custom px-4">Onboard NGO</button>
+        </div>
+    </form>
+</div>
+
+

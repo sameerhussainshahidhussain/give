@@ -1,0 +1,37 @@
+@model ngo_project_for_e_project.Models.AboutPage
+@{
+    ViewData["Title"] = Model?.Title ?? "Read About Give-AID";
+    Layout = "~/Views/Shared/weblayout.cshtml";
+}
+
+<header class="page-header text-white" style="background: linear-gradient(135deg, #04261c 0%, #0b5d44 50%, #0f8a5f 100%); padding: 50px 0;">
+    <div class="container text-center">
+        <span class="badge bg-white text-success fw-bold px-3 py-2 rounded-pill mb-3">OPERATING MODEL</span>
+        <h1 class="display-5 fw-bold mb-2">@(Model?.Title ?? "Read About Us")</h1>
+        <p class="lead opacity-75 mb-0 mx-auto" style="max-width: 700px;">@(Model?.Subtitle ?? "In-depth insights into our four-stage NGO vetting protocol and audited fund deployment.")</p>
+    </div>
+</header>
+
+<section class="section-py bg-white py-5">
+    <div class="container" style="max-width: 900px;">
+        <div class="card p-4 p-md-5 border-0 shadow-sm rounded-4 bg-light">
+            <h3 class="fw-bold text-dark mb-3">Our Transparent NGO Welfare Model</h3>
+            <div class="content-body text-dark lead fs-6">
+                @if (Model != null && !string.IsNullOrEmpty(Model.Content))
+                {
+                    @Html.Raw(Model.Content)
+                }
+                else
+                {
+                    <p>Learn about our rigorous four-stage vetting process for associated NGOs, our satellite-verified water borehole audit system, and how our smart donation allocation protocol prioritizes emergency relief within 48 hours of natural crises.</p>
+                }
+            </div>
+
+            <div class="mt-4 pt-3 border-top d-flex gap-3">
+                <a asp-action="donate" class="btn btn-primary-custom px-4"><i class="bi bi-heart-fill me-1"></i> Support a Cause</a>
+                <a asp-action="ngo_directory" class="btn btn-outline-secondary px-4"><i class="bi bi-building me-1"></i> View NGO Directory</a>
+            </div>
+        </div>
+    </div>
+</section>
+

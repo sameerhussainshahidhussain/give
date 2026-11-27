@@ -1,0 +1,55 @@
+@model IEnumerable<ngo_project_for_e_project.Models.HelpArticle>
+@{
+    ViewData["Title"] = "Manage Help Centre FAQs";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h4 class="fw-bold mb-1 text-dark">Help Centre & Frequently Asked Questions</h4>
+        <p class="text-muted small mb-0">Create, update, and sort answers for donor inquiries, verification, and taxation.</p>
+    </div>
+    <a asp-action="CreateFaq" class="btn btn-primary-custom btn-sm">
+        <i class="bi bi-plus-circle me-1"></i> Add FAQ
+    </a>
+</div>
+
+<div class="card border-0 shadow-sm rounded-3 bg-white p-4">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light text-uppercase small">
+                <tr>
+                    <th>Sort</th>
+                    <th>Category</th>
+                    <th>Question</th>
+                    <th>Answer</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var h in Model)
+                {
+                    <tr>
+                        <td class="fw-bold text-muted">@h.SortOrder</td>
+                        <td><span class="badge bg-light text-dark border">@h.Category</span></td>
+                        <td class="fw-bold text-dark">@h.Question</td>
+                        <td class="small text-muted" style="max-width: 350px;">@h.Answer</td>
+                        <td class="text-end">
+                            <a asp-action="EditFaq" asp-route-id="@h.Id" class="btn btn-sm btn-outline-primary me-1">
+                                <i class="bi bi-pencil"></i>
+                            </a>
+                            <form asp-action="DeleteFaq" asp-route-id="@h.Id" method="post" class="d-inline" onsubmit="return confirm('Delete this FAQ?');">
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="btn btn-sm btn-outline-danger">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+

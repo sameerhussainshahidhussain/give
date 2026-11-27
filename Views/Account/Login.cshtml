@@ -1,0 +1,76 @@
+@model ngo_project_for_e_project.Models.LoginViewModel
+@{
+    ViewData["Title"] = "Account Login";
+    Layout = "~/Views/Shared/weblayout.cshtml";
+}
+
+<div class="auth-wrapper py-5" style="background: linear-gradient(135deg, #04261c 0%, #0b5d44 50%, #0f8a5f 100%); min-height: 85vh;">
+    <div class="container d-flex justify-content-center">
+        <div class="auth-card shadow-lg p-4 p-md-5 rounded-4" style="max-width: 500px; width: 100%; background: rgba(4, 38, 28, 0.85); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.20);">
+            <div class="text-center mb-4">
+                <div class="brand-icon d-inline-flex p-3 rounded-circle mb-3" style="background:rgba(255,255,255,0.15);">
+                    <i class="bi bi-heart-pulse-fill fs-2 text-warning"></i>
+                </div>
+                <h3 class="fw-bold mb-1 text-white">Welcome Back</h3>
+                <p class="mb-0 small" style="color:rgba(255,255,255,0.6);">Access your donation history and welfare activities.</p>
+            </div>
+
+            @if (!ViewData.ModelState.IsValid && ViewData.ModelState[string.Empty]?.Errors.Count > 0)
+            {
+                <div class="alert alert-danger py-2 small" role="alert">
+                    @foreach (var error in ViewData.ModelState[string.Empty]!.Errors)
+                    {
+                        <div><i class="bi bi-exclamation-circle me-1"></i> @error.ErrorMessage</div>
+                    }
+                </div>
+            }
+
+            <form asp-action="Login" method="post" asp-route-returnUrl="@Model?.ReturnUrl">
+                @Html.AntiForgeryToken()
+                <input type="hidden" asp-for="ReturnUrl" />
+
+                                <div class="mb-3">
+                    <label asp-for="Email" class="form-label small fw-bold text-white">Email Address</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-white text-success border-end-0 rounded-start-3" style="border-color:#dee2e6;">
+                            <i class="bi bi-envelope-at-fill"></i>
+                        </span>
+                        <input asp-for="Email" class="form-control border-start-0 rounded-end-3 py-2 fw-medium" placeholder="Enter your email address" style="color:#1e293b !important; background-color:#ffffff !important;" required autofocus autocomplete="email" />
+                    </div>
+                    <span asp-validation-for="Email" class="text-warning small"></span>
+                </div>
+
+                                <div class="mb-3">
+                    <label asp-for="Password" class="form-label small fw-bold text-white">Password</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-white text-success border-end-0 rounded-start-3" style="border-color:#dee2e6;">
+                            <i class="bi bi-shield-lock-fill"></i>
+                        </span>
+                        <input asp-for="Password" class="form-control border-start-0 rounded-end-3 py-2 fw-medium" placeholder="Enter your password" style="color:#1e293b !important; background-color:#ffffff !important;" required autocomplete="current-password" />
+                    </div>
+                    <span asp-validation-for="Password" class="text-warning small"></span>
+                </div>
+
+                                <div class="mb-4 form-check">
+                    <input asp-for="RememberMe" class="form-check-input" />
+                    <label asp-for="RememberMe" class="form-check-label small text-white-50">Remember my session</label>
+                </div>
+
+                                <div class="d-grid mb-3">
+                    <button type="submit" class="btn btn-accent-custom btn-lg py-3 fw-bold shadow">
+                        <i class="bi bi-box-arrow-in-right me-2"></i> Log In to Portal
+                    </button>
+                </div>
+            </form>
+
+            <div class="text-center mt-3 pt-3" style="border-top:1px solid rgba(255,255,255,0.15);">
+                <small style="color:rgba(255,255,255,0.6);">
+                    Don't have an account yet?
+                    <a asp-action="Register" class="text-warning fw-bold text-decoration-none">Create Account</a>
+                </small>
+            </div>
+        </div>
+    </div>
+</div>
+
+

@@ -1,0 +1,65 @@
+@model ngo_project_for_e_project.Models.AboutPage
+@{
+    ViewData["Title"] = Model?.Title ?? "Careers With Give-AID";
+    Layout = "~/Views/Shared/weblayout.cshtml";
+}
+
+<header class="page-header text-white" style="background: linear-gradient(135deg, #04261c 0%, #0b5d44 50%, #0f8a5f 100%); padding: 50px 0;">
+    <div class="container text-center">
+        <span class="badge bg-white text-success fw-bold px-3 py-2 rounded-pill mb-3">WORK WITH US</span>
+        <h1 class="display-5 fw-bold mb-2">@(Model?.Title ?? "Careers With Us")</h1>
+        <p class="lead opacity-75 mb-0 mx-auto" style="max-width: 700px;">@(Model?.Subtitle ?? "Turn your professional talent into transformative global humanitarian impact.")</p>
+    </div>
+</header>
+
+<section class="section-py bg-white py-5">
+    <div class="container">
+        <div class="row align-items-center g-5 mb-5">
+            <div class="col-lg-6">
+                <span class="section-subtitle text-success fw-bold text-uppercase">JOIN OUR TEAM</span>
+                <h2 class="section-title fw-bold my-3">Meaningful Work with Global Reach</h2>
+                <div class="content-body text-muted lead fs-6">
+                    @if (Model != null && !string.IsNullOrEmpty(Model.Content))
+                    {
+                        @Html.Raw(Model.Content)
+                    }
+                    else
+                    {
+                        <p>Join a purpose-driven international team of coordinators, project managers, and software engineers committed to solving urgent challenges.</p>
+                    }
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?q=80&w=800&auto=format&fit=crop" class="img-fluid rounded-4 shadow" alt="Careers at Give-AID">
+            </div>
+        </div>
+
+        <div class="card p-4 border-0 shadow-sm rounded-4 bg-light">
+            <h5 class="fw-bold text-dark mb-3"><i class="bi bi-briefcase-fill text-success me-2"></i> Current Open Positions</h5>
+            <div class="list-group list-group-flush">
+                <div class="list-group-item bg-transparent d-flex justify-content-between align-items-center py-3">
+                    <div>
+                        <h6 class="mb-0 fw-bold text-dark">Field Programme Coordinator</h6>
+                        <small class="text-muted">Operations & On-site Monitoring • Full-Time</small>
+                    </div>
+                    <a asp-action="contact" class="btn btn-outline-success btn-sm">Apply via Contact</a>
+                </div>
+                <div class="list-group-item bg-transparent d-flex justify-content-between align-items-center py-3">
+                    <div>
+                        <h6 class="mb-0 fw-bold text-dark">Donor Relations & Audit Officer</h6>
+                        <small class="text-muted">Financial Reporting & Receipts • Full-Time</small>
+                    </div>
+                    <a asp-action="contact" class="btn btn-outline-success btn-sm">Apply via Contact</a>
+                </div>
+                <div class="list-group-item bg-transparent d-flex justify-content-between align-items-center py-3">
+                    <div>
+                        <h6 class="mb-0 fw-bold text-dark">Full-Stack .NET Software Engineer</h6>
+                        <small class="text-muted">Platform Architecture & Portals • Remote</small>
+                    </div>
+                    <a asp-action="contact" class="btn btn-outline-success btn-sm">Apply via Contact</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+

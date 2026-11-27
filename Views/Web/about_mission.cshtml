@@ -1,0 +1,41 @@
+@model ngo_project_for_e_project.Models.AboutPage
+@{
+    ViewData["Title"] = Model?.Title ?? "Our Mission & Vision";
+    Layout = "~/Views/Shared/weblayout.cshtml";
+}
+
+<header class="page-header text-white" style="background: linear-gradient(135deg, #04261c 0%, #0b5d44 50%, #0f8a5f 100%); padding: 50px 0;">
+    <div class="container text-center">
+        <span class="badge bg-white text-success fw-bold px-3 py-2 rounded-pill mb-3">FOUNDING CHARTER</span>
+        <h1 class="display-5 fw-bold mb-2">@(Model?.Title ?? "Our Mission & Vision")</h1>
+        <p class="lead opacity-75 mb-0 mx-auto" style="max-width: 700px;">@(Model?.Subtitle ?? "A World Free of Extreme Poverty, Preventable Disease and Marginalization.")</p>
+    </div>
+</header>
+
+<section class="section-py bg-white py-5">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+                <span class="section-subtitle text-success fw-bold text-uppercase">STRATEGIC GOVERNANCE</span>
+                <h2 class="section-title fw-bold my-3">Bridging Intentions with Measurable Impact</h2>
+                <div class="content-body text-muted lead fs-6">
+                    @if (Model != null && !string.IsNullOrEmpty(Model.Content))
+                    {
+                        @Html.Raw(Model.Content)
+                    }
+                    else
+                    {
+                        <p>Our mission is to empower communities worldwide through sustainable aid, child education, and emergency relief programs backed by transparent governance.</p>
+                    }
+                </div>
+                <div class="mt-4">
+                    <a asp-action="donate" class="btn btn-primary-custom px-4 py-2"><i class="bi bi-heart-fill me-2"></i> Join Our Mission</a>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?q=80&w=800&auto=format&fit=crop" class="img-fluid rounded-4 shadow" alt="Mission in action">
+            </div>
+        </div>
+    </div>
+</section>
+

@@ -1,0 +1,54 @@
+@model ngo_project_for_e_project.Models.Partner
+@{
+    ViewData["Title"] = "Add Partner";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="card border-0 shadow-sm rounded-3 bg-white p-4" style="max-width: 700px; margin: auto;">
+    <h5 class="fw-bold text-dark mb-3"><i class="fa-solid fa-handshake text-warning me-2"></i> Add Corporate Partner</h5>
+    
+    <form asp-action="CreatePartner" method="post">
+        @Html.AntiForgeryToken()
+
+        <div class="mb-3">
+            <label asp-for="Name" class="form-label small fw-bold">Partner / Company Name <span class="text-danger">*</span></label>
+            <input asp-for="Name" class="form-control" placeholder="e.g. Apex Global Holdings" required />
+            <span asp-validation-for="Name" class="text-danger small"></span>
+        </div>
+
+        <div class="row g-3 mb-3">
+            <div class="col-md-6">
+                <label asp-for="Category" class="form-label small fw-bold">Partnership Category</label>
+                <select asp-for="Category" class="form-select">
+                    <option value="Corporate">Corporate Sponsor</option>
+                    <option value="Technology">Technology Provider</option>
+                    <option value="Healthcare">Healthcare Group</option>
+                    <option value="Sustainability">Sustainability Ally</option>
+                    <option value="Financial">Financial Auditor</option>
+                    <option value="Logistics">Logistics & Transport</option>
+                </select>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Website" class="form-label small fw-bold">Website URL</label>
+                <input asp-for="Website" class="form-control" placeholder="https://example.com" />
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="LogoUrl" class="form-label small fw-bold">Logo Image URL</label>
+            <input asp-for="LogoUrl" class="form-control" placeholder="https://..." />
+        </div>
+
+        <div class="mb-4">
+            <label asp-for="Description" class="form-label small fw-bold">Partnership Summary</label>
+            <textarea asp-for="Description" class="form-control" rows="3" placeholder="Brief outline of contribution or sponsorship..."></textarea>
+        </div>
+
+        <div class="d-flex justify-content-end gap-2">
+            <a asp-action="Partners" class="btn btn-outline-secondary px-4">Cancel</a>
+            <button type="submit" class="btn btn-primary-custom px-4">Save Partner</button>
+        </div>
+    </form>
+</div>
+
+

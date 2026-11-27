@@ -1,0 +1,186 @@
+@model ngo_project_for_e_project.Models.User
+@using ngo_project_for_e_project.Models
+@{
+    ViewData["Title"] = "Donor Member Dashboard";
+    Layout = "~/Views/Shared/_UserLayout.cshtml";
+    var recentDonations = ViewBag.RecentDonations as List<Donation> ?? new List<Donation>();
+    var upcomingProgrammes = ViewBag.UpcomingProgrammes as List<Programme> ?? new List<Programme>();
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+    <div>
+        <h4 class="fw-bold mb-1 text-dark">Welcome back, @Model.FullName!</h4>
+        <p class="text-muted small mb-0">Here is your donation portfolio, volunteer participations, and support tickets.</p>
+    </div>
+    <div class="d-flex gap-2 mt-2 mt-sm-0">
+        <a asp-action="InviteFriends" class="btn btn-outline-success btn-sm">
+            <i class="bi bi-share me-1"></i> Invite Friends
+        </a>
+        <a asp-controller="Web" asp-action="donate" class="btn btn-accent-custom btn-sm">
+            <i class="bi bi-heart-fill me-1"></i> Make a Donation
+        </a>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-xl-3 col-sm-6">
+        <div class="card border-0 shadow-sm rounded-3 p-3 h-100 bg-white border-start border-4 border-success">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <span class="text-muted small fw-semibold text-uppercase">My Total Donations</span>
+                    <h3 class="fw-bold text-success mb-0 mt-1">$@Convert.ToDecimal(ViewBag.TotalDonated ?? 0).ToString("N2")</h3>
+                    <small class="text-muted">@ViewBag.DonationsCount contributions made</small>
+                </div>
+                <div class="p-3 bg-success-subtle text-success rounded-circle">
+                    <i class="bi bi-wallet2 fs-4"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-sm-6">
+        <div class="card border-0 shadow-sm rounded-3 p-3 h-100 bg-white border-start border-4 border-primary">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <span class="text-muted small fw-semibold text-uppercase">Programmes Enrolled</span>
+                    <h3 class="fw-bold text-primary mb-0 mt-1">@ViewBag.InterestedProgrammesCount</h3>
+                    <small class="text-muted">Volunteer drives</small>
+                </div>
+                <div class="p-3 bg-primary-subtle text-primary rounded-circle">
+                    <i class="bi bi-calendar-check-fill fs-4"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-sm-6">
+        <div class="card border-0 shadow-sm rounded-3 p-3 h-100 bg-white border-start border-4 border-warning">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <span class="text-muted small fw-semibold text-uppercase">Support Inquiries</span>
+                    <h3 class="fw-bold text-dark mb-0 mt-1">@ViewBag.QueriesCount</h3>
+                    <small class="text-muted">Tickets raised</small>
+                </div>
+                <div class="p-3 bg-warning-subtle text-warning rounded-circle">
+                    <i class="bi bi-chat-left-text-fill fs-4"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-sm-6">
+        <div class="card border-0 shadow-sm rounded-3 p-3 h-100 bg-white border-start border-4 border-info">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <span class="text-muted small fw-semibold text-uppercase">Account Status</span>
+                    <h5 class="fw-bold text-info mb-0 mt-1">Verified Member</h5>
+                    <small class="text-muted">Joined @Model.CreatedAt.ToString("MMM yyyy")</small>
+                </div>
+                <div class="p-3 bg-info-subtle text-info rounded-circle">
+                    <i class="bi bi-patch-check-fill fs-4"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+        <div class="col-lg-8">
+        <div class="card border-0 shadow-sm rounded-3 p-4 bg-white h-100">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h6 class="fw-bold mb-0 text-dark">
+                    <i class="bi bi-clock-history text-success me-2"></i> My Recent Contributions
+                </h6>
+                <a asp-action="MyDonations" class="btn btn-sm btn-link text-decoration-none text-success fw-bold p-0">View All Receipts &rarr;</a>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light small text-uppercase">
+                        <tr>
+                            <th>Txn ID</th>
+                            <th>Cause</th>
+                            <th>Amount</th>
+                            <th>Date</th>
+                            <th class="text-end">Receipt</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (recentDonations.Any())
+                        {
+                            foreach (var d in recentDonations)
+                            {
+                                <tr>
+                                    <td><span class="font-monospace small text-dark fw-bold">@d.TransactionId</span></td>
+                                    <td><span class="badge bg-light text-dark border">@(d.Cause?.Title ?? "General Cause")</span></td>
+                                    <td class="fw-bold text-success">$@d.Amount.ToString("N2")</td>
+                                    <td class="small text-muted">@d.DonationDate.ToString("MMM dd, yyyy")</td>
+                                    <td class="text-end">
+                                        <a asp-action="DonationReceipt" asp-route-id="@d.Id" class="btn btn-sm btn-outline-primary py-1 px-2" target="_blank">
+                                            <i class="bi bi-receipt me-1"></i> Receipt
+                                        </a>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="5" class="text-center py-4 text-muted">
+                                    You have not made any donations yet.
+                                    <div class="mt-2">
+                                        <a asp-controller="Web" asp-action="donate" class="btn btn-sm btn-accent-custom">Donate Now</a>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+        <div class="col-lg-4">
+        <div class="card border-0 shadow-sm rounded-3 p-4 bg-white mb-4">
+            <h6 class="fw-bold text-dark mb-3"><i class="bi bi-compass text-primary me-2"></i> Quick Actions</h6>
+            <div class="d-flex flex-column gap-2">
+                <a asp-action="EditProfile" class="btn btn-outline-secondary text-start py-2">
+                    <i class="bi bi-person-gear text-primary me-2"></i> Update Profile & Address
+                </a>
+                <a asp-action="RaiseQuery" class="btn btn-outline-secondary text-start py-2">
+                    <i class="bi bi-question-circle text-warning me-2"></i> Submit Inquiry / Query
+                </a>
+                <a asp-action="Programmes" class="btn btn-outline-secondary text-start py-2">
+                    <i class="bi bi-calendar-event text-success me-2"></i> Volunteer in Drives
+                </a>
+                <a asp-action="InviteFriends" class="btn btn-outline-secondary text-start py-2">
+                    <i class="bi bi-share text-info me-2"></i> Share Cause With Friends
+                </a>
+            </div>
+        </div>
+
+        <div class="card border-0 shadow-sm rounded-3 p-4 bg-white">
+            <h6 class="fw-bold text-dark mb-3"><i class="bi bi-calendar-week text-success me-2"></i> Upcoming Field Drives</h6>
+            @if (upcomingProgrammes.Any())
+            {
+                foreach (var p in upcomingProgrammes)
+                {
+                    <div class="border-bottom pb-2 mb-2">
+                        <h6 class="mb-1 text-dark small fw-bold">@p.Title</h6>
+                        <small class="text-muted d-block"><i class="bi bi-clock me-1"></i> @p.Date.ToString("MMM dd, yyyy")</small>
+                        <small class="text-muted"><i class="bi bi-geo-alt me-1"></i> @p.Venue</small>
+                    </div>
+                }
+            }
+            else
+            {
+                <p class="text-muted small py-2 mb-2">No upcoming field drives currently scheduled.</p>
+            }
+            <div class="text-center pt-2">
+                <a asp-action="Programmes" class="btn btn-sm btn-link text-decoration-none text-success fw-bold p-0">Explore All Programmes &rarr;</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+

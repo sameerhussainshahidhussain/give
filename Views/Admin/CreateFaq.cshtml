@@ -1,0 +1,48 @@
+@model ngo_project_for_e_project.Models.HelpArticle
+@{
+    ViewData["Title"] = "Create FAQ";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="card border-0 shadow-sm rounded-3 bg-white p-4" style="max-width: 700px; margin: auto;">
+    <h5 class="fw-bold text-dark mb-3"><i class="bi bi-question-circle text-danger me-2"></i> Create Help Article / FAQ</h5>
+    
+    <form asp-action="CreateFaq" method="post">
+        @Html.AntiForgeryToken()
+
+        <div class="row g-3 mb-3">
+            <div class="col-md-8">
+                <label asp-for="Category" class="form-label small fw-bold">FAQ Category</label>
+                <select asp-for="Category" class="form-select">
+                    <option value="Donations">Donations & Gateway</option>
+                    <option value="NGOs">NGO Verification & Safety</option>
+                    <option value="Programmes">Programmes & Volunteering</option>
+                    <option value="Account">Account, Inquiries & Receipts</option>
+                </select>
+            </div>
+            <div class="col-md-4">
+                <label asp-for="SortOrder" class="form-label small fw-bold">Sort Order</label>
+                <input asp-for="SortOrder" type="number" class="form-control" value="1" />
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Question" class="form-label small fw-bold">Question <span class="text-danger">*</span></label>
+            <input asp-for="Question" class="form-control" placeholder="e.g. How is my donation processed?" required />
+            <span asp-validation-for="Question" class="text-danger small"></span>
+        </div>
+
+        <div class="mb-4">
+            <label asp-for="Answer" class="form-label small fw-bold">Answer <span class="text-danger">*</span></label>
+            <textarea asp-for="Answer" class="form-control" rows="5" placeholder="Provide a detailed, helpful answer..." required></textarea>
+            <span asp-validation-for="Answer" class="text-danger small"></span>
+        </div>
+
+        <div class="d-flex justify-content-end gap-2">
+            <a asp-action="HelpCentre" class="btn btn-outline-secondary px-4">Cancel</a>
+            <button type="submit" class="btn btn-primary-custom px-4">Save FAQ</button>
+        </div>
+    </form>
+</div>
+
+

@@ -1,0 +1,65 @@
+@model ngo_project_for_e_project.Models.AboutPage
+@{
+    ViewData["Title"] = Model?.Title ?? "Our Achievements";
+    Layout = "~/Views/Shared/weblayout.cshtml";
+}
+
+<header class="page-header text-white" style="background: linear-gradient(135deg, #04261c 0%, #0b5d44 50%, #0f8a5f 100%); padding: 50px 0;">
+    <div class="container text-center">
+        <span class="badge bg-white text-success fw-bold px-3 py-2 rounded-pill mb-3">DOCUMENTED IMPACT</span>
+        <h1 class="display-5 fw-bold mb-2">@(Model?.Title ?? "Our Achievements")</h1>
+        <p class="lead opacity-75 mb-0 mx-auto" style="max-width: 700px;">@(Model?.Subtitle ?? "A Decade of Documented Humanitarian Service Across 40+ Communities.")</p>
+    </div>
+</header>
+
+<section class="section-py bg-white py-5">
+    <div class="container">
+        <div class="row align-items-center g-5 mb-5">
+            <div class="col-lg-6">
+                <span class="section-subtitle text-success fw-bold text-uppercase">MEASURABLE RESULTS</span>
+                <h2 class="section-title fw-bold my-3">Over 180,000 Lives Touched Directly</h2>
+                <div class="content-body text-muted lead fs-6">
+                    @if (Model != null && !string.IsNullOrEmpty(Model.Content))
+                    {
+                        @Html.Raw(Model.Content)
+                    }
+                    else
+                    {
+                        <p>Through the generosity of our donors and corporate partners, Give-AID has delivered scholarships, safe water, and lifesaving medical aid.</p>
+                    }
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?q=80&w=800&auto=format&fit=crop" class="img-fluid rounded-4 shadow" alt="Achievements">
+            </div>
+        </div>
+
+        <div class="row g-4 text-center">
+            <div class="col-md-3 col-6">
+                <div class="card p-4 border-0 shadow-sm rounded-4 h-100 bg-light">
+                    <h2 class="fw-bold text-success mb-1">180K+</h2>
+                    <span class="text-muted small fw-bold">Lives Impacted</span>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="card p-4 border-0 shadow-sm rounded-4 h-100 bg-light">
+                    <h2 class="fw-bold text-primary mb-1">350+</h2>
+                    <span class="text-muted small fw-bold">Associated NGOs</span>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="card p-4 border-0 shadow-sm rounded-4 h-100 bg-light">
+                    <h2 class="fw-bold text-warning mb-1">$12.5M</h2>
+                    <span class="text-muted small fw-bold">Mobilized Capital</span>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="card p-4 border-0 shadow-sm rounded-4 h-100 bg-light">
+                    <h2 class="fw-bold text-info mb-1">100%</h2>
+                    <span class="text-muted small fw-bold">Audited Allocation</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+

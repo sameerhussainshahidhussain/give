@@ -1,0 +1,41 @@
+@model ngo_project_for_e_project.Models.AboutPage
+@{
+    ViewData["Title"] = Model?.Title ?? "Our Supporters & Patrons";
+    Layout = "~/Views/Shared/weblayout.cshtml";
+}
+
+<header class="page-header text-white" style="background: linear-gradient(135deg, #04261c 0%, #0b5d44 50%, #0f8a5f 100%); padding: 50px 0;">
+    <div class="container text-center">
+        <span class="badge bg-white text-success fw-bold px-3 py-2 rounded-pill mb-3">PHILANTHROPIC ALLIANCES</span>
+        <h1 class="display-5 fw-bold mb-2">@(Model?.Title ?? "Supporters & Patrons")</h1>
+        <p class="lead opacity-75 mb-0 mx-auto" style="max-width: 700px;">@(Model?.Subtitle ?? "Major corporations and private foundations empowering our operational mission.")</p>
+    </div>
+</header>
+
+<section class="section-py bg-white py-5">
+    <div class="container">
+        <div class="row align-items-center g-5 mb-5">
+            <div class="col-lg-6">
+                <span class="section-subtitle text-success fw-bold text-uppercase">INSTITUTIONAL BACKING</span>
+                <h2 class="section-title fw-bold my-3">Standing on the Shoulders of Giants</h2>
+                <div class="content-body text-muted lead fs-6">
+                    @if (Model != null && !string.IsNullOrEmpty(Model.Content))
+                    {
+                        @Html.Raw(Model.Content)
+                    }
+                    else
+                    {
+                        <p>Give-AID was established through generous contributions and endowments from corporate partners, underwriting all administrative costs.</p>
+                    }
+                </div>
+                <div class="mt-4">
+                    <a asp-action="partners" class="btn btn-primary-custom px-4 py-2"><i class="bi bi-buildings me-2"></i> Explore Our Partners</a>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?q=80&w=800&auto=format&fit=crop" class="img-fluid rounded-4 shadow" alt="Corporate supporters">
+            </div>
+        </div>
+    </div>
+</section>
+

@@ -1,0 +1,296 @@
+is_global = true
+build_property.TargetFramework = net8.0
+build_property.TargetFramework = net8.0
+build_property.TargetPlatformMinVersion = 
+build_property.TargetPlatformMinVersion = 
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.ProjectTypeGuids = 
+build_property.ProjectTypeGuids = 
+build_property.InvariantGlobalization = 
+build_property.InvariantGlobalization = 
+build_property.PlatformNeutralAssembly = 
+build_property.PlatformNeutralAssembly = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property.TargetFrameworkIdentifier = .NETCoreApp
+build_property.TargetFrameworkVersion = v8.0
+build_property.EntryPointFilePath = 
+build_property.RootNamespace = ngo_project_for_e_project
+build_property.RootNamespace = ngo_project_for_e_project
+build_property.ProjectDir = C:\Users\AM BUSINESS 99\Desktop\full project\ngo project for e project\
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.RazorLangVersion = 8.0
+build_property.SupportLocalizedComponentNames = 
+build_property.GenerateRazorMetadataSourceChecksumAttributes = 
+build_property.MSBuildProjectDirectory = C:\Users\AM BUSINESS 99\Desktop\full project\ngo project for e project
+build_property._RazorSourceGeneratorDebug = 
+build_property.EffectiveAnalysisLevelStyle = 8.0
+build_property.EnableCodeStyleSeverity = 
+
+[C:/Users/AM BUSINESS 99/Desktop/full project/ngo project for e project/Views/Account/AccessDenied.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxBY2Nlc3NEZW5pZWQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/AM BUSINESS 99/Desktop/full project/ngo project for e project/Views/Account/Login.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxMb2dpbi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/AM BUSINESS 99/Desktop/full project/ngo project for e project/Views/Account/Register.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxSZWdpc3Rlci5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/AM BUSINESS 99/Desktop/full project/ngo project for e project/Views/Admin/AboutPages.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cQWJvdXRQYWdlcy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/AM BUSINESS 99/Desktop/full project/ngo project for e project/Views/Admin/Causes.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cQ2F1c2VzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/AM BUSINESS 99/Desktop/full project/ngo project for e project/Views/Admin/ContactMessages.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cQ29udGFjdE1lc3NhZ2VzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/AM BUSINESS 99/Desktop/full project/ngo project for e project/Views/Admin/CreateCause.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cQ3JlYXRlQ2F1c2UuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/AM BUSINESS 99/Desktop/full project/ngo project for e project/Views/Admin/CreateFaq.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cQ3JlYXRlRmFxLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/AM BUSINESS 99/Desktop/full project/ngo project for e project/Views/Admin/CreateGalleryItem.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cQ3JlYXRlR2FsbGVyeUl0ZW0uY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/AM BUSINESS 99/Desktop/full project/ngo project for e project/Views/Admin/CreateNgo.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cQ3JlYXRlTmdvLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/AM BUSINESS 99/Desktop/full project/ngo project for e project/Views/Admin/CreatePartner.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cQ3JlYXRlUGFydG5lci5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/AM BUSINESS 99/Desktop/full project/ngo project for e project/Views/Admin/CreateProgramme.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cQ3JlYXRlUHJvZ3JhbW1lLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/AM BUSINESS 99/Desktop/full project/ngo project for e project/Views/Admin/Dashboard.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cRGFzaGJvYXJkLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/AM BUSINESS 99/Desktop/full project/ngo project for e project/Views/Admin/Donations.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cRG9uYXRpb25zLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/AM BUSINESS 99/Desktop/full project/ngo project for e project/Views/Admin/EditAboutPage.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cRWRpdEFib3V0UGFnZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/AM BUSINESS 99/Desktop/full project/ngo project for e project/Views/Admin/EditCause.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cRWRpdENhdXNlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/AM BUSINESS 99/Desktop/full project/ngo project for e project/Views/Admin/EditFaq.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cRWRpdEZhcS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/AM BUSINESS 99/Desktop/full project/ngo project for e project/Views/Admin/EditNgo.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cRWRpdE5nby5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/AM BUSINESS 99/Desktop/full project/ngo project for e project/Views/Admin/EditPartner.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cRWRpdFBhcnRuZXIuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/AM BUSINESS 99/Desktop/full project/ngo project for e project/Views/Admin/EditProgramme.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cRWRpdFByb2dyYW1tZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/AM BUSINESS 99/Desktop/full project/ngo project for e project/Views/Admin/Gallery.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cR2FsbGVyeS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/AM BUSINESS 99/Desktop/full project/ngo project for e project/Views/Admin/HelpCentre.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cSGVscENlbnRyZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/AM BUSINESS 99/Desktop/full project/ngo project for e project/Views/Admin/Ngos.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cTmdvcy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/AM BUSINESS 99/Desktop/full project/ngo project for e project/Views/Admin/Partners.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cUGFydG5lcnMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/AM BUSINESS 99/Desktop/full project/ngo project for e project/Views/Admin/ProgrammeInterests.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cUHJvZ3JhbW1lSW50ZXJlc3RzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/AM BUSINESS 99/Desktop/full project/ngo project for e project/Views/Admin/Programmes.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cUHJvZ3JhbW1lcy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/AM BUSINESS 99/Desktop/full project/ngo project for e project/Views/Admin/Queries.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cUXVlcmllcy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/AM BUSINESS 99/Desktop/full project/ngo project for e project/Views/Admin/QueryDetails.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cUXVlcnlEZXRhaWxzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/AM BUSINESS 99/Desktop/full project/ngo project for e project/Views/Admin/Reports.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cUmVwb3J0cy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/AM BUSINESS 99/Desktop/full project/ngo project for e project/Views/Admin/Settings.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cU2V0dGluZ3MuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/AM BUSINESS 99/Desktop/full project/ngo project for e project/Views/Admin/Users.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cVXNlcnMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/AM BUSINESS 99/Desktop/full project/ngo project for e project/Views/Shared/Error.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXEVycm9yLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/AM BUSINESS 99/Desktop/full project/ngo project for e project/Views/Shared/weblayout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXHdlYmxheW91dC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/AM BUSINESS 99/Desktop/full project/ngo project for e project/Views/Shared/_AdminLayout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9BZG1pbkxheW91dC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/AM BUSINESS 99/Desktop/full project/ngo project for e project/Views/Shared/_LoginPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9Mb2dpblBhcnRpYWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/AM BUSINESS 99/Desktop/full project/ngo project for e project/Views/Shared/_UserLayout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9Vc2VyTGF5b3V0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/AM BUSINESS 99/Desktop/full project/ngo project for e project/Views/Shared/_ValidationScriptsPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9WYWxpZGF0aW9uU2NyaXB0c1BhcnRpYWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/AM BUSINESS 99/Desktop/full project/ngo project for e project/Views/User/Dashboard.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVXNlclxEYXNoYm9hcmQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/AM BUSINESS 99/Desktop/full project/ngo project for e project/Views/User/DonationReceipt.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVXNlclxEb25hdGlvblJlY2VpcHQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/AM BUSINESS 99/Desktop/full project/ngo project for e project/Views/User/EditProfile.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVXNlclxFZGl0UHJvZmlsZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/AM BUSINESS 99/Desktop/full project/ngo project for e project/Views/User/InviteFriends.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVXNlclxJbnZpdGVGcmllbmRzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/AM BUSINESS 99/Desktop/full project/ngo project for e project/Views/User/MyDonations.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVXNlclxNeURvbmF0aW9ucy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/AM BUSINESS 99/Desktop/full project/ngo project for e project/Views/User/MyQueries.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVXNlclxNeVF1ZXJpZXMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/AM BUSINESS 99/Desktop/full project/ngo project for e project/Views/User/Profile.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVXNlclxQcm9maWxlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/AM BUSINESS 99/Desktop/full project/ngo project for e project/Views/User/Programmes.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVXNlclxQcm9ncmFtbWVzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/AM BUSINESS 99/Desktop/full project/ngo project for e project/Views/User/RaiseQuery.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVXNlclxSYWlzZVF1ZXJ5LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/AM BUSINESS 99/Desktop/full project/ngo project for e project/Views/Web/about_achievements.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcV2ViXGFib3V0X2FjaGlldmVtZW50cy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/AM BUSINESS 99/Desktop/full project/ngo project for e project/Views/Web/about_career.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcV2ViXGFib3V0X2NhcmVlci5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/AM BUSINESS 99/Desktop/full project/ngo project for e project/Views/Web/about_mission.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcV2ViXGFib3V0X21pc3Npb24uY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/AM BUSINESS 99/Desktop/full project/ngo project for e project/Views/Web/about_read.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcV2ViXGFib3V0X3JlYWQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/AM BUSINESS 99/Desktop/full project/ngo project for e project/Views/Web/about_supporters.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcV2ViXGFib3V0X3N1cHBvcnRlcnMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/AM BUSINESS 99/Desktop/full project/ngo project for e project/Views/Web/about_team.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcV2ViXGFib3V0X3RlYW0uY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/AM BUSINESS 99/Desktop/full project/ngo project for e project/Views/Web/about_what_we_do.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcV2ViXGFib3V0X3doYXRfd2VfZG8uY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/AM BUSINESS 99/Desktop/full project/ngo project for e project/Views/Web/contact.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcV2ViXGNvbnRhY3QuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/AM BUSINESS 99/Desktop/full project/ngo project for e project/Views/Web/donate.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcV2ViXGRvbmF0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/AM BUSINESS 99/Desktop/full project/ngo project for e project/Views/Web/DonationSuccess.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcV2ViXERvbmF0aW9uU3VjY2Vzcy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/AM BUSINESS 99/Desktop/full project/ngo project for e project/Views/Web/events.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcV2ViXGV2ZW50cy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/AM BUSINESS 99/Desktop/full project/ngo project for e project/Views/Web/gallery.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcV2ViXGdhbGxlcnkuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/AM BUSINESS 99/Desktop/full project/ngo project for e project/Views/Web/help_centre.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcV2ViXGhlbHBfY2VudHJlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/AM BUSINESS 99/Desktop/full project/ngo project for e project/Views/Web/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcV2ViXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/AM BUSINESS 99/Desktop/full project/ngo project for e project/Views/Web/ngo_directory.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcV2ViXG5nb19kaXJlY3RvcnkuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/AM BUSINESS 99/Desktop/full project/ngo project for e project/Views/Web/partners.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcV2ViXHBhcnRuZXJzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/AM BUSINESS 99/Desktop/full project/ngo project for e project/Views/Web/programmes.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcV2ViXHByb2dyYW1tZXMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/AM BUSINESS 99/Desktop/full project/ngo project for e project/Views/_ViewImports.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdJbXBvcnRzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/AM BUSINESS 99/Desktop/full project/ngo project for e project/Views/_ViewStart.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdTdGFydC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/AM BUSINESS 99/Desktop/full project/ngo project for e project/Views/Shared/_Layout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9MYXlvdXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = b-kjzn5qr7wx

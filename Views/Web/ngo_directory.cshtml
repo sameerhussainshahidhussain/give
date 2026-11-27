@@ -1,0 +1,87 @@
+@model IEnumerable<ngo_project_for_e_project.Models.Ngo>
+@{
+    ViewData["Title"] = "Associated NGO Directory";
+    Layout = "~/Views/Shared/weblayout.cshtml";
+    var cities = ViewBag.Cities as List<string> ?? new List<string>();
+    string? selectedCity = ViewBag.SelectedCity as string;
+    string? searchTerm = ViewBag.SearchTerm as string;
+}
+
+<header class="page-header text-white" style="background: linear-gradient(135deg, #04261c 0%, #0b5d44 50%, #0f8a5f 100%); padding: 50px 0;">
+    <div class="container text-center">
+        <span class="badge bg-white text-success fw-bold px-3 py-2 rounded-pill mb-3">100% VETTED & CERTIFIED</span>
+        <h1 class="display-5 fw-bold mb-2">Associated NGO Directory</h1>
+        <p class="lead opacity-75 mb-0 mx-auto" style="max-width: 700px;">Explore certified grassroots organizations driving direct change in education, healthcare, nutrition, and disability care.</p>
+    </div>
+</header>
+
+<section class="section-py bg-light py-5">
+    <div class="container">
+                <div class="card p-3 p-md-4 border-0 shadow-sm rounded-4 mb-5 bg-white">
+            <form method="get" asp-action="ngo_directory" class="row g-3 align-items-center">
+                <div class="col-lg-6">
+                    <div class="input-group">
+                        <span class="input-group-text bg-white border-end-0"><i class="bi bi-search text-muted"></i></span>
+                        <input type="text" name="search" class="form-control border-start-0" placeholder="Search NGO by name, keyword or mission..." value="@searchTerm">
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <select name="city" class="form-select">
+                        <option value="">-- All Operational Cities --</option>
+                        @foreach (var c in cities)
+                        {
+                            <!option value="@c" @(selectedCity == c ? "selected" : "")>@c</!option>
+                        }
+                    </select>
+                </div>
+                <div class="col-lg-2">
+                    <button type="submit" class="btn btn-primary-custom w-100">Filter NGOs</button>
+                </div>
+            </form>
+        </div>
+
+                <div class="row g-4">
+            @if (Model.Any())
+            {
+                foreach (var ngo in Model)
+                {
+                    <div class="col-lg-4 col-md-6">
+                        <div class="card p-4 rounded-4 border-0 shadow-sm h-100 d-flex flex-column justify-content-between bg-white">
+                            <div>
+                                <div class="d-flex align-items-center gap-3 mb-3">
+                                    <img src="@ngo.LogoUrl" alt="@ngo.Name" class="rounded-circle border" style="width: 55px; height: 55px; object-fit: cover;" onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=200&auto=format&fit=crop'">
+                                    <div>
+                                        <h5 class="fw-bold mb-0 text-dark">@ngo.Name</h5>
+                                        <span class="badge bg-success-subtle text-success">Verified Partner</span>
+                                    </div>
+                                </div>
+                                <p class="text-muted small mb-3">@ngo.Description</p>
+                                <div class="small text-muted mb-2">
+                                    <div><i class="bi bi-geo-alt-fill text-danger me-1"></i> Operating in @ngo.City</div>
+                                    <div><i class="bi bi-person-fill text-primary me-1"></i> Contact: @ngo.ContactPerson</div>
+                                    <div><i class="bi bi-telephone-fill text-success me-1"></i> @ngo.Phone</div>
+                                </div>
+                            </div>
+                            <div class="pt-3 border-top d-flex justify-content-between align-items-center">
+                                <span class="small text-muted">Est. @ngo.EstablishedYear</span>
+                                @if (!string.IsNullOrEmpty(ngo.Website))
+                                {
+                                    <a href="@ngo.Website" target="_blank" class="btn btn-outline-success btn-sm px-3">
+                                        Website <i class="bi bi-box-arrow-up-right ms-1"></i>
+                                    </a>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="col-12 text-center py-5">
+                    <p class="text-muted">No NGOs found matching your search.</p>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+

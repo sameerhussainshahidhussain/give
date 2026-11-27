@@ -1,0 +1,61 @@
+@model IEnumerable<ngo_project_for_e_project.Models.Programme>
+@{
+    ViewData["Title"] = "My Programmes & Volunteer Drives";
+    Layout = "~/Views/Shared/_UserLayout.cshtml";
+    var interestedIds = ViewBag.InterestedIds as List<int> ?? new List<int>();
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h4 class="fw-bold mb-1 text-dark">Welfare Programmes & Activities</h4>
+        <p class="text-muted small mb-0">Explore upcoming field activities and register your participation with one click.</p>
+    </div>
+</div>
+
+<div class="row g-4">
+    @foreach (var p in Model)
+    {
+        bool isInterested = interestedIds.Contains(p.Id);
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-sm rounded-3 h-100 bg-white overflow-hidden d-flex flex-column justify-content-between">
+                <div>
+                    <img src="@p.ImageUrl" alt="@p.Title" class="card-img-top" style="height: 200px; object-fit: cover;" onerror="this.src='https://images.unsplash.com/photo-1503676260728-1c00da094a0b?q=80&w=400&auto=format&fit=crop'">
+                    <div class="p-4">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="badge bg-light text-dark border">@p.Category</span>
+                            <span class="badge @(p.Status == "Upcoming" ? "bg-warning-subtle text-warning" : "bg-success-subtle text-success")">@p.Status</span>
+                        </div>
+                        <h5 class="fw-bold text-dark mb-2">@p.Title</h5>
+                        <p class="text-muted small mb-3">@p.Description</p>
+                        <div class="small text-muted mb-1"><i class="bi bi-calendar-event text-primary me-2"></i> @p.Date.ToString("MMMM dd, yyyy - HH:mm")</div>
+                        <div class="small text-muted"><i class="bi bi-geo-alt text-danger me-2"></i> @p.Venue</div>
+                    </div>
+                </div>
+
+                <div class="p-4 pt-0">
+                    <div class="border-top pt-3 d-flex justify-content-between align-items-center">
+                        <span class="small text-muted">@p.MaxParticipants volunteers capacity</span>
+                        @if (isInterested)
+                        {
+                            <span class="badge bg-success py-2 px-3">
+                                <i class="bi bi-check2-circle me-1"></i> Registered Volunteer
+                            </span>
+                        }
+                        else
+                        {
+                            <form asp-action="ShowInterest" method="post" class="d-inline">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="programmeId" value="@p.Id" />
+                                <button type="submit" class="btn btn-outline-success btn-sm px-3">
+                                    <i class="bi bi-hand-thumbs-up me-1"></i> Show Interest
+                                </button>
+                            </form>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+

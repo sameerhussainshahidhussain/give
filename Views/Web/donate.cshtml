@@ -1,0 +1,245 @@
+@model ngo_project_for_e_project.Models.DonateViewModel
+@using ngo_project_for_e_project.Models
+@{
+    ViewData["Title"] = "Donate Online Gateway";
+    Layout = "~/Views/Shared/weblayout.cshtml";
+    var causes = ViewBag.Causes as List<Cause> ?? new List<Cause>();
+}
+
+<header class="page-header text-white" style="background: linear-gradient(135deg, #04261c 0%, #0b5d44 50%, #0f8a5f 100%); padding: 50px 0;">
+    <div class="container text-center">
+        <span class="badge bg-white text-success fw-bold px-3 py-2 rounded-pill mb-3">100% SECURE & AUDITED DONATION GATEWAY</span>
+        <h1 class="display-5 fw-bold mb-2">Empower Lives With Your Generosity</h1>
+        <p class="lead opacity-75 mb-0 mx-auto" style="max-width: 700px;">Every dollar transforms a vulnerable life with nutritious food, safe water, classroom learning, and critical medical care.</p>
+    </div>
+</header>
+
+<section class="section-py bg-light py-5">
+    <div class="container">
+        <div class="row g-5">
+                        <div class="col-lg-8">
+                <div class="donation-box bg-white p-4 p-md-5 rounded-4 shadow-sm border">
+                    <h3 class="fw-bold mb-1 text-dark">Make a Difference Today</h3>
+                    <p class="text-muted small mb-4">Complete the fields below to pledge or transfer your philanthropic contribution.</p>
+
+                    @if (!ViewData.ModelState.IsValid)
+                    {
+                        <div asp-validation-summary="All" class="alert alert-danger py-2 small mb-4" role="alert"></div>
+                    }
+
+                    <form asp-action="donate" method="post" id="donationMvcForm">
+                        @Html.AntiForgeryToken()
+
+                                                <div class="mb-4">
+                            <label asp-for="CauseId" class="form-label fw-bold text-dark">1. Select Welfare Cause <span class="text-danger">*</span></label>
+                            <select asp-for="CauseId" class="form-select form-select-lg" id="causeSelect" required>
+                                <option value="" disabled>-- Choose Cause to Support --</option>
+                                @foreach (var c in causes)
+                                {
+                                    <option value="@c.Id" data-title="@c.Title">@c.Title (@c.Category.ToUpper())</option>
+                                }
+                            </select>
+                            <span asp-validation-for="CauseId" class="text-danger small"></span>
+                        </div>
+
+                                                <div class="mb-4">
+                            <label class="form-label fw-bold d-block text-dark">2. Choose Donation Amount (USD) <span class="text-danger">*</span></label>
+                            <div class="row g-2 mb-3">
+                                <div class="col-4 col-sm-2">
+                                    <button type="button" class="btn btn-outline-success w-100 preset-btn fw-bold" onclick="setAmount(25)">$25</button>
+                                </div>
+                                <div class="col-4 col-sm-2">
+                                    <button type="button" class="btn btn-outline-success w-100 preset-btn fw-bold" onclick="setAmount(50)">$50</button>
+                                </div>
+                                <div class="col-4 col-sm-2">
+                                    <button type="button" class="btn btn-success w-100 preset-btn active fw-bold" onclick="setAmount(100)">$100</button>
+                                </div>
+                                <div class="col-4 col-sm-2">
+                                    <button type="button" class="btn btn-outline-success w-100 preset-btn fw-bold" onclick="setAmount(250)">$250</button>
+                                </div>
+                                <div class="col-4 col-sm-2">
+                                    <button type="button" class="btn btn-outline-success w-100 preset-btn fw-bold" onclick="setAmount(500)">$500</button>
+                                </div>
+                                <div class="col-4 col-sm-2">
+                                    <button type="button" class="btn btn-outline-success w-100 preset-btn fw-bold" onclick="setAmount(1000)">$1,000</button>
+                                </div>
+                            </div>
+
+                            <div class="input-group input-group-lg">
+                                <span class="input-group-text bg-white fw-bold text-success">$</span>
+                                <input asp-for="Amount" type="number" id="customAmountInput" class="form-control" placeholder="Enter amount in USD" min="1" step="1" required />
+                                <span class="input-group-text bg-light text-muted small">USD</span>
+                            </div>
+                            <span asp-validation-for="Amount" class="text-danger small"></span>
+                        </div>
+
+                                                <div class="mb-4">
+                            <label class="form-label fw-bold text-dark">3. Donor Personal Information <span class="text-danger">*</span></label>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label asp-for="DonorName" class="form-label small fw-semibold text-muted">Full Name / Organization <span class="text-danger">*</span></label>
+                                    <input asp-for="DonorName" class="form-control" placeholder="e.g. Eleanor Vance" required />
+                                    <span asp-validation-for="DonorName" class="text-danger small"></span>
+                                </div>
+                                <div class="col-md-6">
+                                    <label asp-for="DonorEmail" class="form-label small fw-semibold text-muted">Email Address (for official receipt) <span class="text-danger">*</span></label>
+                                    <input asp-for="DonorEmail" type="email" class="form-control" placeholder="eleanor@example.com" required />
+                                    <span asp-validation-for="DonorEmail" class="text-danger small"></span>
+                                </div>
+                                <div class="col-md-6">
+                                    <label asp-for="DonorPhone" class="form-label small fw-semibold text-muted">Phone Number</label>
+                                    <input asp-for="DonorPhone" class="form-control" placeholder="+1 (555) 019-2834" />
+                                </div>
+                                <div class="col-md-6">
+                                    <label asp-for="DonorAddress" class="form-label small fw-semibold text-muted">Billing Address</label>
+                                    <input asp-for="DonorAddress" class="form-control" placeholder="Street, City, Country" />
+                                </div>
+                            </div>
+                        </div>
+
+                                                <div class="mb-4">
+                            <label class="form-label fw-bold d-block text-dark">4. Payment Card Information <span class="text-danger">*</span></label>
+
+                            <div class="row g-3 mb-3">
+                                <div class="col-sm-6">
+                                    <label class="form-label small fw-semibold text-muted">Card Type</label>
+                                    <select asp-for="CardType" class="form-select">
+                                        <option value="Credit">Credit Card (Visa / Mastercard)</option>
+                                        <option value="Debit">Debit Card</option>
+                                    </select>
+                                </div>
+                                <div class="col-sm-6">
+                                    <label asp-for="CardHolderName" class="form-label small fw-semibold text-muted">Cardholder Full Name <span class="text-danger">*</span></label>
+                                    <input asp-for="CardHolderName" class="form-control" placeholder="e.g. ELEANOR VANCE" required />
+                                    <span asp-validation-for="CardHolderName" class="text-danger small"></span>
+                                </div>
+                            </div>
+
+                            <div class="bg-light p-4 rounded-3 border">
+                                <div class="row g-3">
+                                    <div class="col-12">
+                                        <label asp-for="CardNumber" class="form-label small fw-semibold text-muted">16-Digit Card Number <span class="text-danger">*</span></label>
+                                        <div class="input-group">
+                                            <span class="input-group-text bg-white"><i class="bi bi-credit-card text-muted"></i></span>
+                                            <input asp-for="CardNumber" class="form-control font-monospace" placeholder="4532 0150 1289 4242" maxlength="19" required />
+                                        </div>
+                                        <span asp-validation-for="CardNumber" class="text-danger small"></span>
+                                        <small class="text-muted d-block mt-1">
+                                            <i class="bi bi-shield-check text-success me-1"></i> Tested with Luhn check. Only masked number (**** 4242) is recorded in database.
+                                        </small>
+                                    </div>
+                                    <div class="col-4">
+                                        <label asp-for="ExpiryMonth" class="form-label small fw-semibold text-muted">Expiry Month</label>
+                                        <select asp-for="ExpiryMonth" class="form-select">
+                                            @for (int m = 1; m <= 12; m++)
+                                            {
+                                                <option value="@m">@m.ToString("D2")</option>
+                                            }
+                                        </select>
+                                        <span asp-validation-for="ExpiryMonth" class="text-danger small"></span>
+                                    </div>
+                                    <div class="col-4">
+                                        <label asp-for="ExpiryYear" class="form-label small fw-semibold text-muted">Expiry Year</label>
+                                        <select asp-for="ExpiryYear" class="form-select">
+                                            @for (int y = DateTime.Now.Year; y <= DateTime.Now.Year + 10; y++)
+                                            {
+                                                <option value="@y">@y</option>
+                                            }
+                                        </select>
+                                    </div>
+                                    <div class="col-4">
+                                        <label asp-for="CVV" class="form-label small fw-semibold text-muted">CVV Code <span class="text-danger">*</span></label>
+                                        <input asp-for="CVV" type="password" class="form-control font-monospace" placeholder="���" maxlength="4" required />
+                                        <span asp-validation-for="CVV" class="text-danger small"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                                                <div class="mb-4">
+                            <label asp-for="Note" class="form-label small fw-semibold text-muted">Personal Dedication / Note (Optional)</label>
+                            <textarea asp-for="Note" class="form-control" rows="2" placeholder="In honor of... / General blessing"></textarea>
+                        </div>
+
+                                                <div class="d-grid mt-4">
+                            <button type="submit" class="btn btn-accent-custom btn-lg py-3 fw-bold fs-5 shadow">
+                                <i class="bi bi-lock-fill me-2"></i> Confirm & Complete Donation
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+                        <div class="col-lg-4">
+                <div class="card border-0 shadow-sm rounded-4 p-4 sticky-top bg-white" style="top: 100px;">
+                    <div class="d-flex align-items-center gap-2 mb-3">
+                        <div class="bg-success-subtle text-success p-2 rounded-circle"><i class="bi bi-receipt fs-4"></i></div>
+                        <h5 class="fw-bold mb-0 text-dark">Donation Summary</h5>
+                    </div>
+            
+                    <div class="border-top border-bottom py-3 my-2">
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="text-muted small">Pledge Amount:</span>
+                            <span class="fw-bold text-success fs-5" id="summaryAmountDisplay">$@Model.Amount.ToString("N0")</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="text-muted small">Processing Fee:</span>
+                            <span class="badge bg-success-subtle text-success">$0.00 (100% Free)</span>
+                        </div>
+                        <div class="d-flex justify-content-between">
+                            <span class="text-muted small">Charitable Allocation:</span>
+                            <span class="text-dark small fw-semibold">100% Direct Field Aid</span>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <span class="fw-bold fs-6 text-dark">Total Deduction:</span>
+                        <span class="fw-bold fs-3 text-success" id="summaryTotalDisplay">$@Model.Amount.ToString("N0")</span>
+                    </div>
+
+                    <div class="bg-light p-3 rounded-3 mb-3 border">
+                        <h6 class="fw-bold small text-success mb-2"><i class="bi bi-check2-circle me-1"></i> Your Generous Gift Provides:</h6>
+                        <ul class="list-unstyled small text-muted mb-0">
+                            <li class="mb-1">? 40 hot nutritious meals for orphans</li>
+                            <li class="mb-1">? 1 clean school uniform & textbook kit</li>
+                            <li>? Instant downloadable audited tax receipt</li>
+                        </ul>
+                    </div>
+
+                    <div class="text-center pt-2">
+                        <div class="d-flex justify-content-center gap-3 text-muted fs-4 mb-2">
+                            <i class="bi bi-shield-check text-success" title="SSL Encrypted"></i>
+                            <i class="bi bi-patch-check-fill text-primary" title="Accredited NGO"></i>
+                            <i class="bi bi-lock-fill text-warning" title="PCI-DSS Compliant"></i>
+                        </div>
+                        <small class="text-muted d-block">Eligible for statutory tax deduction. Official donation receipt generated immediately.</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        function setAmount(val) {
+            document.getElementById('customAmountInput').value = val;
+            document.getElementById('summaryAmountDisplay').innerText = '$' + val;
+            document.getElementById('summaryTotalDisplay').innerText = '$' + val;
+            
+            document.querySelectorAll('.preset-btn').forEach(btn => {
+                btn.classList.remove('btn-success', 'active');
+                btn.classList.add('btn-outline-success');
+            });
+            event.target.classList.remove('btn-outline-success');
+            event.target.classList.add('btn-success', 'active');
+        }
+
+        document.getElementById('customAmountInput').addEventListener('input', function() {
+            let val = this.value || 0;
+            document.getElementById('summaryAmountDisplay').innerText = '$' + val;
+            document.getElementById('summaryTotalDisplay').innerText = '$' + val;
+        });
+    </script>
+}
+

@@ -1,0 +1,40 @@
+@model ngo_project_for_e_project.Models.RaiseQueryViewModel
+@{
+    ViewData["Title"] = "Raise Support Query";
+    Layout = "~/Views/Shared/_UserLayout.cshtml";
+}
+
+<div class="card border-0 shadow-sm rounded-3 bg-white p-4" style="max-width: 700px; margin: auto;">
+    <div class="text-center mb-4">
+        <div class="p-3 bg-warning-subtle text-warning rounded-circle d-inline-flex mb-3">
+            <i class="bi bi-question-circle-fill fs-2"></i>
+        </div>
+        <h4 class="fw-bold text-dark mb-1">Submit an Inquiry / Query</h4>
+        <p class="text-muted small mb-0">Our administrative support desk will review your question and reply directly to your portal.</p>
+    </div>
+
+    <form asp-action="RaiseQuery" method="post">
+        @Html.AntiForgeryToken()
+
+        <div class="mb-3">
+            <label asp-for="Subject" class="form-label small fw-bold">Inquiry Subject <span class="text-danger">*</span></label>
+            <input asp-for="Subject" class="form-control" placeholder="e.g. Tax exemption certificate inquiry" required />
+            <span asp-validation-for="Subject" class="text-danger small"></span>
+        </div>
+
+        <div class="mb-4">
+            <label asp-for="Message" class="form-label small fw-bold">Detailed Question / Message <span class="text-danger">*</span></label>
+            <textarea asp-for="Message" class="form-control" rows="5" placeholder="Explain your inquiry in detail..." required></textarea>
+            <span asp-validation-for="Message" class="text-danger small"></span>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center">
+            <a asp-action="MyQueries" class="btn btn-outline-secondary px-3">&larr; My Queries</a>
+            <button type="submit" class="btn btn-primary-custom px-4">
+                <i class="bi bi-send-fill me-1"></i> Submit Query
+            </button>
+        </div>
+    </form>
+</div>
+
+

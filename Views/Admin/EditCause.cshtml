@@ -1,0 +1,77 @@
+@model ngo_project_for_e_project.Models.Cause
+@{
+    ViewData["Title"] = "Edit Cause";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="card border-0 shadow-sm rounded-3 bg-white p-4" style="max-width: 800px; margin: auto;">
+    <h5 class="fw-bold text-dark mb-3"><i class="bi bi-pencil-square text-primary me-2"></i> Edit Cause: @Model.Title</h5>
+    
+    <form asp-action="EditCause" method="post">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="Id" />
+        <input type="hidden" asp-for="CreatedAt" />
+
+        <div class="mb-3">
+            <label asp-for="Title" class="form-label small fw-bold">Cause Title <span class="text-danger">*</span></label>
+            <input asp-for="Title" class="form-control" required />
+            <span asp-validation-for="Title" class="text-danger small"></span>
+        </div>
+
+        <div class="row g-3 mb-3">
+            <div class="col-md-6">
+                <label asp-for="Category" class="form-label small fw-bold">Category</label>
+                <select asp-for="Category" class="form-select">
+                    <option value="children">Children Welfare</option>
+                    <option value="education">Education</option>
+                    <option value="disabled">Disabled Support</option>
+                    <option value="women">Women Empowerment</option>
+                    <option value="healthcare">Healthcare & Medical</option>
+                    <option value="community">Clean Water & Food Supply</option>
+                    <option value="youth">Youth & Senior Care</option>
+                </select>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Slug" class="form-label small fw-bold">URL Slug</label>
+                <input asp-for="Slug" class="form-control" />
+            </div>
+        </div>
+
+        <div class="row g-3 mb-3">
+            <div class="col-md-4">
+                <label asp-for="TargetAmount" class="form-label small fw-bold">Target Funding ($)</label>
+                <input asp-for="TargetAmount" type="number" step="100" class="form-control" required />
+            </div>
+            <div class="col-md-4">
+                <label asp-for="RaisedAmount" class="form-label small fw-bold">Currently Raised ($)</label>
+                <input asp-for="RaisedAmount" type="number" step="1" class="form-control" />
+            </div>
+            <div class="col-md-4">
+                <label asp-for="SuggestedAmounts" class="form-label small fw-bold">Suggested Amounts</label>
+                <input asp-for="SuggestedAmounts" class="form-control" />
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="ImageUrl" class="form-label small fw-bold">Banner Image URL</label>
+            <input asp-for="ImageUrl" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Description" class="form-label small fw-bold">Cause Description</label>
+            <textarea asp-for="Description" class="form-control" rows="4" required></textarea>
+        </div>
+
+        <div class="mb-4 form-check">
+            <input asp-for="IsActive" class="form-check-input" />
+            <label asp-for="IsActive" class="form-check-label small fw-bold">Active and open for donations</label>
+        </div>
+
+        <div class="d-flex justify-content-end gap-2">
+            <a asp-action="Causes" class="btn btn-outline-secondary px-4">Cancel</a>
+            <button type="submit" class="btn btn-primary-custom px-4"><i class="bi bi-check-circle me-1"></i> Update Cause</button>
+        </div>
+    </form>
+</div>
+
+

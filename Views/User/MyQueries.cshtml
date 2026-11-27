@@ -1,0 +1,79 @@
+@model IEnumerable<ngo_project_for_e_project.Models.Query>
+@{
+    ViewData["Title"] = "My Queries & Support History";
+    Layout = "~/Views/Shared/_UserLayout.cshtml";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h4 class="fw-bold mb-1 text-dark">My Support Desk Queries</h4>
+        <p class="text-muted small mb-0">Track your submitted inquiries, resolution status, and official administrator responses.</p>
+    </div>
+    <a asp-action="RaiseQuery" class="btn btn-primary-custom btn-sm">
+        <i class="bi bi-plus-circle me-1"></i> Submit New Query
+    </a>
+</div>
+
+<div class="d-flex flex-column gap-3">
+    @if (Model.Any())
+    {
+        foreach (var q in Model)
+        {
+            <div class="card border-0 shadow-sm rounded-3 bg-white p-4">
+                <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 pb-2 border-bottom">
+                    <div>
+                        <h6 class="fw-bold text-dark mb-1">@q.Subject</h6>
+                        <small class="text-muted"><i class="bi bi-clock me-1"></i> Submitted on @q.CreatedAt.ToString("MMMM dd, yyyy HH:mm")</small>
+                    </div>
+                    <div>
+                        @if (q.Status == "Pending")
+                        {
+                            <span class="badge bg-warning text-dark px-3 py-1">Under Review</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-success-subtle text-success border px-3 py-1">Replied</span>
+                        }
+                    </div>
+                </div>
+
+                <div class="bg-light p-3 rounded-3 mb-3 border">
+                    <small class="text-muted fw-bold d-block mb-1">YOUR MESSAGE:</small>
+                    <p class="mb-0 text-dark">@q.Message</p>
+                </div>
+
+                @if (q.Replies.Any())
+                {
+                    <div class="p-3 rounded-3 bg-success-subtle border-start border-4 border-success">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <strong class="text-success small">
+                                <i class="bi bi-shield-check me-1"></i> Reply from @q.Replies.Last().RepliedByAdminName
+                            </strong>
+                            <small class="text-muted">@q.Replies.Last().RepliedAt.ToString("MMM dd, yyyy HH:mm")</small>
+                        </div>
+                        <p class="mb-0 text-dark">@q.Replies.Last().ReplyText</p>
+                    </div>
+                }
+                else
+                {
+                    <div class="small text-muted fst-italic">
+                        <i class="bi bi-hourglass-split me-1 text-warning"></i> An administrator has received your inquiry and is reviewing it.
+                    </div>
+                }
+            </div>
+        }
+    }
+    else
+    {
+        <div class="card border-0 shadow-sm rounded-3 bg-white p-5 text-center">
+            <i class="bi bi-chat-left-dots text-muted" style="font-size: 3rem;"></i>
+            <h6 class="fw-bold text-dark mt-3 mb-1">No Support Queries Found</h6>
+            <p class="text-muted small mb-3">Have questions regarding donations, tax receipts, or volunteering? Submit an inquiry anytime.</p>
+            <div>
+                <a asp-action="RaiseQuery" class="btn btn-primary-custom btn-sm">Submit Inquiry</a>
+            </div>
+        </div>
+    }
+</div>
+
+

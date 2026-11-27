@@ -1,0 +1,88 @@
+@model IEnumerable<ngo_project_for_e_project.Models.Programme>
+@{
+    ViewData["Title"] = "Active Welfare Programmes";
+    Layout = "~/Views/Shared/weblayout.cshtml";
+    var userInterests = ViewBag.UserInterests as List<int> ?? new List<int>();
+    string? selectedStatus = ViewBag.SelectedStatus as string;
+}
+
+<header class="page-header text-white" style="background: linear-gradient(135deg, #04261c 0%, #0b5d44 50%, #0f8a5f 100%); padding: 50px 0;">
+    <div class="container text-center">
+        <span class="badge bg-white text-success fw-bold px-3 py-2 rounded-pill mb-3">FIELD DRIVES & INITIATIVES</span>
+        <h1 class="display-5 fw-bold mb-2">Our Welfare Programmes & Activities</h1>
+        <p class="lead opacity-75 mb-0 mx-auto" style="max-width: 700px;">Explore upcoming and completed healthcare camps, literacy drives, and child welfare initiatives.</p>
+    </div>
+</header>
+
+<section class="section-py bg-light py-5">
+    <div class="container">
+                <div class="d-flex justify-content-center gap-2 mb-5">
+            <a asp-action="programmes" class="btn @(string.IsNullOrEmpty(selectedStatus) ? "btn-success" : "btn-outline-secondary") px-4">All Programmes</a>
+            <a asp-action="programmes" asp-route-status="upcoming" class="btn @(selectedStatus == "upcoming" ? "btn-success" : "btn-outline-secondary") px-4">Upcoming Field Drives</a>
+            <a asp-action="programmes" asp-route-status="completed" class="btn @(selectedStatus == "completed" ? "btn-success" : "btn-outline-secondary") px-4">Completed Operations</a>
+        </div>
+
+        <div class="row g-4">
+            @foreach (var p in Model)
+            {
+                bool isInterested = userInterests.Contains(p.Id);
+                <div class="col-lg-4 col-md-6">
+                    <div class="card border-0 shadow-sm rounded-4 overflow-hidden h-100 d-flex flex-column justify-content-between bg-white">
+                        <div>
+                            <div class="position-relative">
+                                <img src="@p.ImageUrl" alt="@p.Title" class="card-img-top" style="height: 220px; object-fit: cover;" onerror="this.src='https://images.unsplash.com/photo-1503676260728-1c00da094a0b?q=80&w=400&auto=format&fit=crop'">
+                                <span class="position-absolute top-0 end-0 m-3 badge @(p.Status == "Upcoming" ? "bg-warning text-dark" : "bg-success") px-3 py-2 shadow-sm">
+                                    @p.Status
+                                </span>
+                            </div>
+                            <div class="p-4">
+                                <span class="badge bg-light text-dark border mb-2">@p.Category</span>
+                                <h5 class="fw-bold text-dark mb-2">@p.Title</h5>
+                                <p class="text-muted small mb-3">@p.Description</p>
+                                <div class="small text-muted mb-1"><i class="bi bi-calendar-event text-primary me-2"></i> @p.Date.ToString("MMMM dd, yyyy")</div>
+                                <div class="small text-muted"><i class="bi bi-geo-alt text-danger me-2"></i> @p.Venue</div>
+                            </div>
+                        </div>
+
+                        <div class="p-4 pt-0">
+                            <div class="border-top pt-3 d-flex justify-content-between align-items-center">
+                                <span class="small text-muted">@p.MaxParticipants volunteers</span>
+                                @if (p.Status == "Upcoming")
+                                {
+                                    @if (User.Identity?.IsAuthenticated == true)
+                                    {
+                                        if (isInterested)
+                                        {
+                                            <span class="badge bg-success py-2 px-3"><i class="bi bi-check2 me-1"></i> Interested</span>
+                                        }
+                                        else
+                                        {
+                                            <form asp-controller="User" asp-action="ShowInterest" method="post" class="d-inline">
+                                                @Html.AntiForgeryToken()
+                                                <input type="hidden" name="programmeId" value="@p.Id" />
+                                                <button type="submit" class="btn btn-outline-success btn-sm px-3">
+                                                    <i class="bi bi-hand-thumbs-up me-1"></i> Show Interest
+                                                </button>
+                                            </form>
+                                        }
+                                    }
+                                    else
+                                    {
+                                        <a asp-controller="Account" asp-action="Login" asp-route-returnUrl="@Url.Action("programmes", "Web")" class="btn btn-outline-success btn-sm px-3">
+                                            <i class="bi bi-box-arrow-in-right me-1"></i> Login to Join
+                                        </a>
+                                    }
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary-subtle text-secondary py-2 px-3">Operation Concluded</span>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+

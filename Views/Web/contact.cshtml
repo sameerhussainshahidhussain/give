@@ -1,0 +1,104 @@
+@model ngo_project_for_e_project.Models.ContactMessage
+@{
+    ViewData["Title"] = "Contact Give-AID";
+    Layout = "~/Views/Shared/weblayout.cshtml";
+}
+
+<header class="page-header text-white" style="background: linear-gradient(135deg, #04261c 0%, #0b5d44 50%, #0f8a5f 100%); padding: 50px 0;">
+    <div class="container text-center">
+        <span class="badge bg-white text-success fw-bold px-3 py-2 rounded-pill mb-3">GET IN TOUCH</span>
+        <h1 class="display-5 fw-bold mb-2">Contact Us</h1>
+        <p class="lead opacity-75 mb-0 mx-auto" style="max-width: 700px;">Have questions about our NGO vetting, donation receipts, or corporate partnerships? We are here to help.</p>
+    </div>
+</header>
+
+<section class="section-py bg-light py-5">
+    <div class="container">
+        <div class="row g-5">
+                        <div class="col-lg-5">
+                <div class="card p-4 p-md-5 border-0 shadow-sm rounded-4 bg-white h-100">
+                    <h4 class="fw-bold text-dark mb-4">Headquarters & Directory</h4>
+                    
+                    <div class="d-flex align-items-start gap-3 mb-4">
+                        <div class="p-3 bg-success-subtle text-success rounded-3 fs-4"><i class="bi bi-geo-alt-fill"></i></div>
+                        <div>
+                            <h6 class="fw-bold text-dark mb-1">Global Headquarters</h6>
+                            <p class="text-muted small mb-0">124 Humanitarian Blvd, Suite 400<br>New York, NY 10016, United States</p>
+                        </div>
+                    </div>
+
+                    <div class="d-flex align-items-start gap-3 mb-4">
+                        <div class="p-3 bg-primary-subtle text-primary rounded-3 fs-4"><i class="bi bi-telephone-fill"></i></div>
+                        <div>
+                            <h6 class="fw-bold text-dark mb-1">Toll-Free Helplines</h6>
+                            <p class="text-muted small mb-0">+1 (800) 448-3243 (Toll Free)<br>+1 (212) 555-0199 (International)</p>
+                        </div>
+                    </div>
+
+                    <div class="d-flex align-items-start gap-3 mb-4">
+                        <div class="p-3 bg-warning-subtle text-warning rounded-3 fs-4"><i class="bi bi-envelope-fill"></i></div>
+                        <div>
+                            <h6 class="fw-bold text-dark mb-1">Official Emails</h6>
+                            <p class="text-muted small mb-0">contact@giveaid.org<br>donor-care@giveaid.org</p>
+                        </div>
+                    </div>
+
+                    <div class="d-flex align-items-start gap-3">
+                        <div class="p-3 bg-info-subtle text-info rounded-3 fs-4"><i class="bi bi-clock-fill"></i></div>
+                        <div>
+                            <h6 class="fw-bold text-dark mb-1">Support Hours</h6>
+                            <p class="text-muted small mb-0">Monday – Friday: 8:00 AM – 7:00 PM EST<br>Saturday: 9:00 AM – 2:00 PM EST</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+                        <div class="col-lg-7">
+                <div class="card p-4 p-md-5 border-0 shadow-sm rounded-4 bg-white">
+                    <h4 class="fw-bold text-dark mb-2">Send Us a Direct Message</h4>
+                    <p class="text-muted small mb-4">Our operations desk will route your message to the appropriate department.</p>
+
+                    <form asp-action="contact" method="post">
+                        @Html.AntiForgeryToken()
+
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-6">
+                                <label asp-for="Name" class="form-label small fw-bold">Your Name <span class="text-danger">*</span></label>
+                                <input asp-for="Name" class="form-control" placeholder="e.g. Johnathan Miller" required />
+                                <span asp-validation-for="Name" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="Email" class="form-label small fw-bold">Email Address <span class="text-danger">*</span></label>
+                                <input asp-for="Email" type="email" class="form-control" placeholder="john@example.com" required />
+                                <span asp-validation-for="Email" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-6">
+                                <label asp-for="Phone" class="form-label small fw-bold">Phone Number</label>
+                                <input asp-for="Phone" class="form-control" placeholder="+1 (555) 019-2834" />
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="Subject" class="form-label small fw-bold">Inquiry Subject <span class="text-danger">*</span></label>
+                                <input asp-for="Subject" class="form-control" placeholder="Partnership, general question, etc." required />
+                                <span asp-validation-for="Subject" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="Message" class="form-label small fw-bold">Message Details <span class="text-danger">*</span></label>
+                            <textarea asp-for="Message" class="form-control" rows="5" placeholder="How can we assist you today?" required></textarea>
+                            <span asp-validation-for="Message" class="text-danger small"></span>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary-custom btn-lg w-100 py-3 fw-bold">
+                            <i class="bi bi-send-fill me-2"></i> Dispatch Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+

@@ -1,0 +1,76 @@
+@model ngo_project_for_e_project.Models.User
+@{
+    ViewData["Title"] = "My Member Profile";
+    Layout = "~/Views/Shared/_UserLayout.cshtml";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h4 class="fw-bold mb-1 text-dark">Member Profile</h4>
+        <p class="text-muted small mb-0">Your registered personal, professional, and tax receipt records.</p>
+    </div>
+    <a asp-action="EditProfile" class="btn btn-primary-custom btn-sm">
+        <i class="bi bi-pencil-square me-1"></i> Edit Profile
+    </a>
+</div>
+
+<div class="card border-0 shadow-sm rounded-3 bg-white p-4" style="max-width: 900px;">
+    <div class="d-flex align-items-center gap-4 pb-4 border-bottom mb-4">
+        <div class="p-4 bg-success-subtle text-success rounded-circle">
+            <i class="bi bi-person-fill fs-1"></i>
+        </div>
+        <div>
+            <h4 class="fw-bold text-dark mb-1">@Model.FullName</h4>
+            <div class="text-muted small mb-1"><i class="bi bi-envelope me-1"></i> @Model.Email</div>
+            <span class="badge bg-success-subtle text-success px-3 py-1">Active Donor Member</span>
+        </div>
+    </div>
+
+    <div class="row g-4">
+                <div class="col-md-6">
+            <h6 class="fw-bold text-dark border-bottom pb-2 mb-3">
+                <i class="bi bi-person-lines-fill text-primary me-2"></i> Personal Information
+            </h6>
+            <dl class="row mb-0 small">
+                <dt class="col-sm-5 text-muted">Full Name:</dt>
+                <dd class="col-sm-7 fw-bold text-dark">@Model.FullName</dd>
+
+                <dt class="col-sm-5 text-muted">Phone Number:</dt>
+                <dd class="col-sm-7 text-dark">@(string.IsNullOrEmpty(Model.Phone) ? "-" : Model.Phone)</dd>
+
+                <dt class="col-sm-5 text-muted">Gender:</dt>
+                <dd class="col-sm-7 text-dark">@Model.Gender</dd>
+
+                <dt class="col-sm-5 text-muted">Date of Birth:</dt>
+                <dd class="col-sm-7 text-dark">@(Model.DateOfBirth.HasValue ? Model.DateOfBirth.Value.ToString("MMM dd, yyyy") : "-")</dd>
+
+                <dt class="col-sm-5 text-muted">Member Since:</dt>
+                <dd class="col-sm-7 text-dark">@Model.CreatedAt.ToString("MMMM dd, yyyy")</dd>
+            </dl>
+        </div>
+
+                <div class="col-md-6">
+            <h6 class="fw-bold text-dark border-bottom pb-2 mb-3">
+                <i class="bi bi-briefcase-fill text-warning me-2"></i> Professional & Address
+            </h6>
+            <dl class="row mb-0 small">
+                <dt class="col-sm-5 text-muted">Occupation:</dt>
+                <dd class="col-sm-7 fw-bold text-dark">@(string.IsNullOrEmpty(Model.Occupation) ? "-" : Model.Occupation)</dd>
+
+                <dt class="col-sm-5 text-muted">Company:</dt>
+                <dd class="col-sm-7 text-dark">@(string.IsNullOrEmpty(Model.Company) ? "-" : Model.Company)</dd>
+
+                <dt class="col-sm-5 text-muted">Designation:</dt>
+                <dd class="col-sm-7 text-dark">@(string.IsNullOrEmpty(Model.Designation) ? "-" : Model.Designation)</dd>
+
+                <dt class="col-sm-5 text-muted">City & Country:</dt>
+                <dd class="col-sm-7 text-dark">@Model.City, @Model.Country</dd>
+
+                <dt class="col-sm-5 text-muted">Full Address:</dt>
+                <dd class="col-sm-7 text-dark">@Model.Address</dd>
+            </dl>
+        </div>
+    </div>
+</div>
+
+

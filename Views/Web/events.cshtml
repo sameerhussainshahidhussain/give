@@ -1,0 +1,69 @@
+@model IEnumerable<ngo_project_for_e_project.Models.Programme>
+@{
+    ViewData["Title"] = "Upcoming Welfare Events & Drives";
+    Layout = "~/Views/Shared/weblayout.cshtml";
+}
+
+<header class="page-header text-white" style="background: linear-gradient(135deg, #04261c 0%, #0b5d44 50%, #0f8a5f 100%); padding: 50px 0;">
+    <div class="container text-center">
+        <span class="badge bg-white text-success fw-bold px-3 py-2 rounded-pill mb-3">CALENDAR OF ACTIVITIES</span>
+        <h1 class="display-5 fw-bold mb-2">Upcoming Events & Activities</h1>
+        <p class="lead opacity-75 mb-0 mx-auto" style="max-width: 700px;">Join our scheduled field operations, mobile health clinics, and children's welfare drives.</p>
+    </div>
+</header>
+
+<section class="section-py bg-light py-5">
+    <div class="container">
+        <div class="row g-4">
+            @if (Model.Any())
+            {
+                foreach (var ev in Model)
+                {
+                    <div class="col-lg-6">
+                        <div class="card border-0 shadow-sm rounded-4 overflow-hidden h-100 bg-white">
+                            <div class="row g-0 h-100">
+                                <div class="col-md-5">
+                                    <img src="@ev.ImageUrl" alt="@ev.Title" class="img-fluid h-100 w-100 object-fit-cover" style="min-height: 220px;" onerror="this.src='https://images.unsplash.com/photo-1503676260728-1c00da094a0b?q=80&w=400&auto=format&fit=crop'">
+                                </div>
+                                <div class="col-md-7 p-4 d-flex flex-column justify-content-between">
+                                    <div>
+                                        <span class="badge bg-warning-subtle text-dark border mb-2 fw-semibold">@ev.Category</span>
+                                        <h5 class="fw-bold text-dark mb-2">@ev.Title</h5>
+                                        <p class="text-muted small mb-3">@ev.Description</p>
+                                        <div class="small text-muted mb-1"><i class="bi bi-clock text-primary me-2"></i> @ev.Date.ToString("MMMM dd, yyyy - HH:mm")</div>
+                                        <div class="small text-muted"><i class="bi bi-geo-alt text-danger me-2"></i> @ev.Venue</div>
+                                    </div>
+                                    <div class="pt-3 border-top mt-3">
+                                        @if (User.Identity?.IsAuthenticated == true)
+                                        {
+                                            <form asp-controller="User" asp-action="ShowInterest" method="post" class="d-inline">
+                                                @Html.AntiForgeryToken()
+                                                <input type="hidden" name="programmeId" value="@ev.Id" />
+                                                <button type="submit" class="btn btn-primary-custom btn-sm px-3">
+                                                    <i class="bi bi-hand-thumbs-up me-1"></i> Register as Volunteer
+                                                </button>
+                                            </form>
+                                        }
+                                        else
+                                        {
+                                            <a asp-controller="Account" asp-action="Login" asp-route-returnUrl="@Url.Action("events", "Web")" class="btn btn-outline-success btn-sm px-3">
+                                                Sign In to Join
+                                            </a>
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="col-12 text-center py-5">
+                    <p class="text-muted">No upcoming events currently scheduled.</p>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+

@@ -1,0 +1,84 @@
+@model IEnumerable<ngo_project_for_e_project.Models.Cause>
+@{
+    ViewData["Title"] = "Manage Causes";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h4 class="fw-bold mb-1 text-dark">Welfare Causes Management</h4>
+        <p class="text-muted small mb-0">Configure causes, funding goals, categories, and suggested donation amounts.</p>
+    </div>
+    <a asp-action="CreateCause" class="btn btn-primary-custom btn-sm">
+        <i class="bi bi-plus-circle me-1"></i> Add New Cause
+    </a>
+</div>
+
+<div class="card border-0 shadow-sm rounded-3 bg-white p-4">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light text-uppercase small">
+                <tr>
+                    <th>Cause</th>
+                    <th>Category</th>
+                    <th>Target</th>
+                    <th>Raised</th>
+                    <th>Progress</th>
+                    <th>Status</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var c in Model)
+                {
+                    decimal pct = c.TargetAmount > 0 ? Math.Min(100, Math.Round((c.RaisedAmount / c.TargetAmount) * 100)) : 0;
+                    <tr>
+                        <td>
+                            <div class="d-flex align-items-center gap-3">
+                                <img src="@c.ImageUrl" alt="@c.Title" class="rounded-3 object-fit-cover" style="width: 50px; height: 50px;" onerror="this.src='https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?q=80&w=200&auto=format&fit=crop'">
+                                <div>
+                                    <h6 class="mb-0 fw-bold text-dark">@c.Title</h6>
+                                    <small class="text-muted">Slug: @c.Slug</small>
+                                </div>
+                            </div>
+                        </td>
+                        <td><span class="badge bg-light text-dark border">@c.Category</span></td>
+                        <td class="fw-bold text-dark">$@c.TargetAmount.ToString("N0")</td>
+                        <td class="fw-bold text-success">$@c.RaisedAmount.ToString("N0")</td>
+                        <td style="min-width: 120px;">
+                            <div class="d-flex justify-content-between small fw-bold mb-1">
+                                <span>@pct%</span>
+                            </div>
+                            <div class="progress" style="height: 6px;">
+                                <div class="progress-bar bg-success" style="width: @pct%;"></div>
+                            </div>
+                        </td>
+                        <td>
+                            @if (c.IsActive)
+                            {
+                                <span class="badge bg-success-subtle text-success">Active</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary-subtle text-secondary">Paused</span>
+                            }
+                        </td>
+                        <td class="text-end">
+                            <a asp-action="EditCause" asp-route-id="@c.Id" class="btn btn-sm btn-outline-primary me-1">
+                                <i class="bi bi-pencil"></i>
+                            </a>
+                            <form asp-action="DeleteCause" asp-route-id="@c.Id" method="post" class="d-inline" onsubmit="return confirm('Are you sure you want to delete this cause?');">
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="btn btn-sm btn-outline-danger">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+

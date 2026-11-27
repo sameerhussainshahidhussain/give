@@ -1,0 +1,62 @@
+@model ngo_project_for_e_project.Models.Query
+@{
+    ViewData["Title"] = "Query Details: " + Model.Subject;
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="card border-0 shadow-sm rounded-3 bg-white p-4 mb-4" style="max-width: 800px; margin: auto;">
+    <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
+        <div>
+            <h5 class="fw-bold text-dark mb-1">@Model.Subject</h5>
+            <small class="text-muted">From: <strong>@Model.Name</strong> (@Model.Email) • Submitted: @Model.CreatedAt.ToString("MMM dd, yyyy HH:mm")</small>
+        </div>
+        <span class="badge @(Model.Status == "Pending" ? "bg-warning text-dark" : "bg-success-subtle text-success border") fs-6 px-3 py-2">@Model.Status</span>
+    </div>
+
+        <div class="bg-light p-3 rounded-3 mb-4 border">
+        <h6 class="fw-bold text-dark small text-uppercase mb-2"><i class="bi bi-chat-quote-fill text-primary me-1"></i> User Inquiry:</h6>
+        <p class="mb-0 text-dark">@Model.Message</p>
+    </div>
+
+        <h6 class="fw-bold text-dark mb-3"><i class="bi bi-clock-history me-1"></i> Official Conversation History:</h6>
+    @if (Model.Replies.Any())
+    {
+        <div class="d-flex flex-column gap-3 mb-4">
+            @foreach (var r in Model.Replies.OrderBy(r => r.RepliedAt))
+            {
+                <div class="p-3 rounded-3 border-start border-4 border-success bg-success-subtle">
+                    <div class="d-flex justify-content-between small text-muted mb-1">
+                        <strong class="text-success"><i class="bi bi-shield-check me-1"></i> @r.RepliedByAdminName (Administrator)</strong>
+                        <span>@r.RepliedAt.ToString("MMM dd, yyyy HH:mm")</span>
+                    </div>
+                    <div class="text-dark">@r.ReplyText</div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <p class="text-muted small fst-italic mb-4">No responses sent yet. Compose an official reply below.</p>
+    }
+
+        <div class="border-top pt-4">
+        <h6 class="fw-bold text-dark mb-2"><i class="bi bi-reply-fill text-success me-1"></i> Send Official Reply:</h6>
+        <form asp-action="ReplyQuery" method="post">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="queryId" value="@Model.Id" />
+
+            <div class="mb-3">
+                <textarea name="replyText" class="form-control" rows="4" placeholder="Write response to be displayed on member's portal..." required></textarea>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center">
+                <a asp-action="Queries" class="btn btn-outline-secondary px-3">&larr; Back to Queries</a>
+                <button type="submit" class="btn btn-primary-custom px-4">
+                    <i class="bi bi-send-fill me-1"></i> Submit Reply
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+

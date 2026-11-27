@@ -1,0 +1,68 @@
+@model ngo_project_for_e_project.Models.DonationReceiptViewModel
+@{
+    ViewData["Title"] = "Donation Received - Thank You!";
+    Layout = "~/Views/Shared/weblayout.cshtml";
+}
+
+<div class="container py-5 my-3" style="max-width: 800px;">
+    <div class="card border-0 shadow-lg rounded-4 p-4 p-md-5 bg-white text-center">
+        <div class="mb-3">
+            <div class="p-3 bg-success-subtle text-success rounded-circle d-inline-flex">
+                <i class="bi bi-check-circle-fill" style="font-size: 3.5rem;"></i>
+            </div>
+        </div>
+        <h2 class="fw-bold text-dark mb-1">Thank You For Your Generosity!</h2>
+        <p class="text-muted mb-4">
+            Your donation has been successfully processed and allocated to <strong>@Model.CauseTitle</strong>.
+        </p>
+
+        <div class="bg-light p-4 rounded-3 border text-start mb-4">
+            <div class="row g-3">
+                <div class="col-sm-6">
+                    <span class="text-muted small d-block">Transaction ID:</span>
+                    <strong class="font-monospace text-dark">@Model.TransactionId</strong>
+                </div>
+                <div class="col-sm-6">
+                    <span class="text-muted small d-block">Donation Date:</span>
+                    <strong class="text-dark">@Model.DonationDate.ToString("MMMM dd, yyyy HH:mm")</strong>
+                </div>
+                <div class="col-sm-6">
+                    <span class="text-muted small d-block">Donor Name:</span>
+                    <strong class="text-dark">@Model.DonorName</strong>
+                </div>
+                <div class="col-sm-6">
+                    <span class="text-muted small d-block">Amount Contributed:</span>
+                    <strong class="text-success fs-5">$@Model.Amount.ToString("N2") USD</strong>
+                </div>
+                <div class="col-sm-6">
+                    <span class="text-muted small d-block">Payment Method:</span>
+                    <span class="text-dark">@Model.CardType (@Model.MaskedCardNumber)</span>
+                </div>
+                <div class="col-sm-6">
+                    <span class="text-muted small d-block">Receipt Delivery:</span>
+                    <span class="text-dark">Dispatched to @Model.DonorEmail</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="d-flex flex-wrap justify-content-center gap-3">
+            <a asp-controller="User" asp-action="DonationReceipt" asp-route-id="@Model.DonationId" class="btn btn-outline-success px-4 py-2" target="_blank">
+                <i class="bi bi-printer me-2"></i> Print Official Tax Receipt
+            </a>
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <a asp-controller="User" asp-action="Dashboard" class="btn btn-primary-custom px-4 py-2">
+                    <i class="bi bi-speedometer2 me-2"></i> View in Dashboard
+                </a>
+            }
+            else
+            {
+                <a asp-controller="Web" asp-action="Index" class="btn btn-primary-custom px-4 py-2">
+                    <i class="bi bi-house-door me-2"></i> Return to Home
+                </a>
+            }
+        </div>
+    </div>
+</div>
+
+

@@ -1,0 +1,123 @@
+@model ngo_project_for_e_project.Models.AboutPage
+@{
+    ViewData["Title"] = Model?.Title ?? "Executive Leadership Team";
+    Layout = "~/Views/Shared/weblayout.cshtml";
+}
+
+<header class="page-header text-white" style="background: linear-gradient(135deg, #04261c 0%, #0b5d44 50%, #0f8a5f 100%); padding: 50px 0;">
+    <div class="container text-center">
+        <span class="badge bg-white text-success fw-bold px-3 py-2 rounded-pill mb-3">GOVERNING BOARD</span>
+        <h1 class="display-5 fw-bold mb-2">@(Model?.Title ?? "Our Executive Team")</h1>
+        <p class="lead opacity-75 mb-0 mx-auto" style="max-width: 700px;">@(Model?.Subtitle ?? "Experienced leaders dedicated to ethical stewardship and transparent humanitarian delivery.")</p>
+    </div>
+</header>
+
+<section class="section-py bg-white py-5">
+    <div class="container">
+        <div class="row align-items-center g-5 mb-5">
+            <div class="col-lg-6">
+                <span class="section-subtitle text-success fw-bold text-uppercase">LEADERSHIP & VALUES</span>
+                <h2 class="section-title fw-bold my-3">Committed to Transparency and Excellence</h2>
+                <div class="content-body text-muted lead fs-6">
+                    @if (Model != null && !string.IsNullOrEmpty(Model.Content))
+                    {
+                        @Html.Raw(Model.Content)
+                    }
+                    else
+                    {
+                        <p>Our executive leadership oversees all fund allocation, ensures field transparency, and vets every community welfare project.</p>
+                    }
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=800&auto=format&fit=crop" class="img-fluid rounded-4 shadow" alt="Executive team meeting">
+            </div>
+        </div>
+
+        <div class="row g-4 justify-content-center text-center">
+                        <div class="col-lg-4 col-md-6">
+                <div class="card p-4 border-0 shadow-sm rounded-4 h-100 bg-white">
+                    <div class="position-relative d-inline-block mx-auto mb-3">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=350&auto=format&fit=crop" class="rounded-circle shadow-sm border border-3 border-success" style="width: 120px; height: 120px; object-fit: cover;" alt="Sameer Hussain">
+                        <span class="position-absolute bottom-0 end-0 badge bg-warning text-dark border border-white rounded-pill px-2 py-1 small fw-bold">
+                            <i class="bi bi-star-fill text-dark me-1"></i>Owner
+                        </span>
+                    </div>
+                    <h5 class="fw-bold text-dark mb-1">Sameer Hussain</h5>
+                    <span class="badge bg-success-subtle text-success fw-bold px-3 py-1 rounded-pill mb-2">Founder &amp; Owner</span>
+                    <p class="text-muted small mb-3">Guiding Give-AID's mission, platform architecture, governance, and transparent global philanthropic delivery.</p>
+                    <div class="d-flex justify-content-center gap-2 mt-auto">
+                        <a href="javascript:void(0)" title="LinkedIn Profile" class="btn btn-sm btn-light rounded-circle text-muted"><i class="bi bi-linkedin"></i></a>
+                        <a href="javascript:void(0)" title="Twitter Profile" class="btn btn-sm btn-light rounded-circle text-muted"><i class="bi bi-twitter-x"></i></a>
+                        <a href="mailto:sameer@gmail.com" title="Email Sameer" class="btn btn-sm btn-light rounded-circle text-muted"><i class="bi bi-envelope"></i></a>
+                    </div>
+                </div>
+            </div>
+
+                        <div class="col-lg-4 col-md-6">
+                <div class="card p-4 border-0 shadow-sm rounded-4 h-100 bg-white">
+                    <div class="position-relative d-inline-block mx-auto mb-3">
+                        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=350&auto=format&fit=crop" class="rounded-circle shadow-sm border border-3 border-success" style="width: 120px; height: 120px; object-fit: cover;" alt="Hammad">
+                    </div>
+                    <h5 class="fw-bold text-dark mb-1">Hammad</h5>
+                    <span class="badge bg-primary-subtle text-primary fw-bold px-3 py-1 rounded-pill mb-2">Operations &amp; Strategy Lead</span>
+                    <p class="text-muted small mb-3">Supervising operational pipelines, associated NGO onboarding, and regional humanitarian logistics.</p>
+                    <div class="d-flex justify-content-center gap-2 mt-auto">
+                        <a href="javascript:void(0)" title="LinkedIn Profile" class="btn btn-sm btn-light rounded-circle text-muted"><i class="bi bi-linkedin"></i></a>
+                        <a href="javascript:void(0)" title="Twitter Profile" class="btn btn-sm btn-light rounded-circle text-muted"><i class="bi bi-twitter-x"></i></a>
+                        <a href="mailto:hammad@gmail.com" title="Email Hammad" class="btn btn-sm btn-light rounded-circle text-muted"><i class="bi bi-envelope"></i></a>
+                    </div>
+                </div>
+            </div>
+
+                        <div class="col-lg-4 col-md-6">
+                <div class="card p-4 border-0 shadow-sm rounded-4 h-100 bg-white">
+                    <div class="position-relative d-inline-block mx-auto mb-3">
+                        <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=350&auto=format&fit=crop" class="rounded-circle shadow-sm border border-3 border-success" style="width: 120px; height: 120px; object-fit: cover;" alt="Muhammar">
+                    </div>
+                    <h5 class="fw-bold text-dark mb-1">Muhammar</h5>
+                    <span class="badge bg-info-subtle text-info fw-bold px-3 py-1 rounded-pill mb-2">Global Programmes Director</span>
+                    <p class="text-muted small mb-3">Managing educational programs, emergency relief dispatches, and grassroots community drives.</p>
+                    <div class="d-flex justify-content-center gap-2 mt-auto">
+                        <a href="javascript:void(0)" title="LinkedIn Profile" class="btn btn-sm btn-light rounded-circle text-muted"><i class="bi bi-linkedin"></i></a>
+                        <a href="javascript:void(0)" title="Twitter Profile" class="btn btn-sm btn-light rounded-circle text-muted"><i class="bi bi-twitter-x"></i></a>
+                        <a href="mailto:muhammar@gmail.com" title="Email Muhammar" class="btn btn-sm btn-light rounded-circle text-muted"><i class="bi bi-envelope"></i></a>
+                    </div>
+                </div>
+            </div>
+
+                        <div class="col-lg-4 col-md-6">
+                <div class="card p-4 border-0 shadow-sm rounded-4 h-100 bg-white">
+                    <div class="position-relative d-inline-block mx-auto mb-3">
+                        <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=350&auto=format&fit=crop" class="rounded-circle shadow-sm border border-3 border-success" style="width: 120px; height: 120px; object-fit: cover;" alt="Bilal">
+                    </div>
+                    <h5 class="fw-bold text-dark mb-1">Bilal</h5>
+                    <span class="badge bg-warning-subtle text-warning fw-bold px-3 py-1 rounded-pill mb-2">Finance &amp; Audit Director</span>
+                    <p class="text-muted small mb-3">Ensuring 100% financial compliance, automated tax receipts, and statutory auditing transparency.</p>
+                    <div class="d-flex justify-content-center gap-2 mt-auto">
+                        <a href="javascript:void(0)" title="LinkedIn Profile" class="btn btn-sm btn-light rounded-circle text-muted"><i class="bi bi-linkedin"></i></a>
+                        <a href="javascript:void(0)" title="Twitter Profile" class="btn btn-sm btn-light rounded-circle text-muted"><i class="bi bi-twitter-x"></i></a>
+                        <a href="mailto:bilal@gmail.com" title="Email Bilal" class="btn btn-sm btn-light rounded-circle text-muted"><i class="bi bi-envelope"></i></a>
+                    </div>
+                </div>
+            </div>
+
+                        <div class="col-lg-4 col-md-6">
+                <div class="card p-4 border-0 shadow-sm rounded-4 h-100 bg-white">
+                    <div class="position-relative d-inline-block mx-auto mb-3">
+                        <img src="https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?q=80&w=350&auto=format&fit=crop" class="rounded-circle shadow-sm border border-3 border-success" style="width: 120px; height: 120px; object-fit: cover;" alt="Zonain">
+                    </div>
+                    <h5 class="fw-bold text-dark mb-1">Zonain</h5>
+                    <span class="badge bg-secondary-subtle text-dark fw-bold px-3 py-1 rounded-pill mb-2">Community &amp; Outreach Lead</span>
+                    <p class="text-muted small mb-3">Overseeing volunteer mobilization, corporate donor partnerships, and public inquiries desk.</p>
+                    <div class="d-flex justify-content-center gap-2 mt-auto">
+                        <a href="javascript:void(0)" title="LinkedIn Profile" class="btn btn-sm btn-light rounded-circle text-muted"><i class="bi bi-linkedin"></i></a>
+                        <a href="javascript:void(0)" title="Twitter Profile" class="btn btn-sm btn-light rounded-circle text-muted"><i class="bi bi-twitter-x"></i></a>
+                        <a href="mailto:zonain@gmail.com" title="Email Zonain" class="btn btn-sm btn-light rounded-circle text-muted"><i class="bi bi-envelope"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+

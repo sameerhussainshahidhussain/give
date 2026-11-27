@@ -1,0 +1,84 @@
+@model ngo_project_for_e_project.Models.EditProfileViewModel
+@{
+    ViewData["Title"] = "Edit Profile";
+    Layout = "~/Views/Shared/_UserLayout.cshtml";
+}
+
+<div class="card border-0 shadow-sm rounded-3 bg-white p-4" style="max-width: 800px;">
+    <h5 class="fw-bold text-dark mb-3"><i class="bi bi-person-gear text-primary me-2"></i> Update Personal & Professional Information</h5>
+    
+    <form asp-action="EditProfile" method="post">
+        @Html.AntiForgeryToken()
+
+        <div class="row g-3 mb-3">
+            <div class="col-md-6">
+                <label asp-for="FullName" class="form-label small fw-bold">Full Name <span class="text-danger">*</span></label>
+                <input asp-for="FullName" class="form-control" required />
+                <span asp-validation-for="FullName" class="text-danger small"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Email" class="form-label small fw-bold">Email Address</label>
+                <input asp-for="Email" class="form-control bg-light" readonly />
+            </div>
+        </div>
+
+        <div class="row g-3 mb-3">
+            <div class="col-md-4">
+                <label asp-for="Phone" class="form-label small fw-bold">Phone Number <span class="text-danger">*</span></label>
+                <input asp-for="Phone" class="form-control" required />
+                <span asp-validation-for="Phone" class="text-danger small"></span>
+            </div>
+            <div class="col-md-4">
+                <label asp-for="Gender" class="form-label small fw-bold">Gender</label>
+                <select asp-for="Gender" class="form-select">
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+            <div class="col-md-4">
+                <label asp-for="DateOfBirth" class="form-label small fw-bold">Date of Birth</label>
+                <input asp-for="DateOfBirth" class="form-control" />
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Address" class="form-label small fw-bold">Street Address <span class="text-danger">*</span></label>
+            <input asp-for="Address" class="form-control" required />
+            <span asp-validation-for="Address" class="text-danger small"></span>
+        </div>
+
+        <div class="row g-3 mb-3">
+            <div class="col-md-6">
+                <label asp-for="City" class="form-label small fw-bold">City <span class="text-danger">*</span></label>
+                <input asp-for="City" class="form-control" required />
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Country" class="form-label small fw-bold">Country <span class="text-danger">*</span></label>
+                <input asp-for="Country" class="form-control" required />
+            </div>
+        </div>
+
+        <div class="row g-3 mb-4">
+            <div class="col-md-4">
+                <label asp-for="Occupation" class="form-label small fw-bold">Occupation <span class="text-danger">*</span></label>
+                <input asp-for="Occupation" class="form-control" required />
+            </div>
+            <div class="col-md-4">
+                <label asp-for="Company" class="form-label small fw-bold">Company / Organization</label>
+                <input asp-for="Company" class="form-control" />
+            </div>
+            <div class="col-md-4">
+                <label asp-for="Designation" class="form-label small fw-bold">Designation</label>
+                <input asp-for="Designation" class="form-control" />
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-end gap-2">
+            <a asp-action="Profile" class="btn btn-outline-secondary px-4">Cancel</a>
+            <button type="submit" class="btn btn-primary-custom px-4"><i class="bi bi-check-circle me-1"></i> Save Changes</button>
+        </div>
+    </form>
+</div>
+
+

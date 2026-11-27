@@ -1,0 +1,39 @@
+@model ngo_project_for_e_project.Models.InviteFriendsViewModel
+@{
+    ViewData["Title"] = "Invite Friends";
+    Layout = "~/Views/Shared/_UserLayout.cshtml";
+}
+
+<div class="card border-0 shadow-sm rounded-3 bg-white p-4" style="max-width: 700px; margin: auto;">
+    <div class="text-center mb-4">
+        <div class="p-3 bg-primary-subtle text-primary rounded-circle d-inline-flex mb-3">
+            <i class="bi bi-share-fill fs-2"></i>
+        </div>
+        <h4 class="fw-bold text-dark mb-1">Invite Friends to Join the Cause</h4>
+        <p class="text-muted small mb-0">Spread awareness by inviting colleagues, family, and peers to support Give-AID's welfare missions.</p>
+    </div>
+
+    <form asp-action="InviteFriends" method="post">
+        @Html.AntiForgeryToken()
+
+        <div class="mb-3">
+            <label asp-for="Emails" class="form-label small fw-bold">Friends' Email Addresses <span class="text-danger">*</span></label>
+            <textarea asp-for="Emails" class="form-control" rows="3" placeholder="friend1@example.com, colleague@company.org" required></textarea>
+            <small class="text-muted">You can enter multiple emails separated by commas or new lines.</small>
+            <span asp-validation-for="Emails" class="text-danger small d-block"></span>
+        </div>
+
+        <div class="mb-4">
+            <label asp-for="Message" class="form-label small fw-bold">Personal Invitation Note</label>
+            <textarea asp-for="Message" class="form-control" rows="4"></textarea>
+        </div>
+
+        <div class="d-grid">
+            <button type="submit" class="btn btn-primary-custom btn-lg py-3 fw-bold">
+                <i class="bi bi-send-fill me-2"></i> Send Invitations
+            </button>
+        </div>
+    </form>
+</div>
+
+
